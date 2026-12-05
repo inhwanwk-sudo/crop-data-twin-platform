@@ -1,0 +1,184 @@
+/*
+ * 영농경영플랫폼 Form Component System v1.1 — 선택 계열 (ADR-0125, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css, input.css 다음에 로드한다.
+ *
+ * 대상: Select(CMP-SEL-001) · SearchableSelect(003) · RadioGroup(002) ·
+ *       SegmentedControl(SEL-101) · Checkbox(TGL-002) · Switch(TGL-001) ·
+ *       DatePicker(DAT-001/002) · DateRangePicker(DAT-004)
+ * 선택 기준(몇 개 후보에 무엇을 쓰는지)은 component_catalog.md §0.1·0.2(ADR-0111)를 그대로
+ * 따른다 — 이 파일은 "어떻게 그릴지"만 다룬다.
+ *
+ * ADR-0134: Error/Locked/Disabled 색 override는 input.css의 `.form-control`과 정확히
+ * 같은 3줄이라 components/form.css로 옮겼다(중복 제거). Breakpoint는 767px로 통일.
+ */
+
+/* ---------- Select / SearchableSelect / DatePicker 공통(.form-control 재사용) ---------- */
+.form-select,
+.form-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+.form-select__arrow {
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  flex: 0 0 auto;
+}
+.form-date__icon {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  flex: 0 0 auto;
+}
+
+/* SearchableSelect: 입력 가능 + 검색 아이콘(원칙8: 8개 이상이면 이것) */
+.form-select.form-select--searchable {
+  cursor: text;
+}
+.form-select--searchable .form-select__search-icon {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+/* 옵션 패널(목업) — 모바일은 BottomSheet로 대체(§0.1) */
+.form-select__panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+.form-select__option {
+  padding: 9px 12px;
+  font-size: var(--font-body-size);
+  color: var(--color-text-default);
+}
+.form-select__option.is-active {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* DateRangePicker: 시작~종료 두 필드 묶음 */
+.form-date-range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.form-date-range__sep {
+  color: var(--color-text-muted);
+  flex: 0 0 auto;
+}
+
+/* ---------- SegmentedControl(CMP-SEL-101) — 원칙9: 상태/관찰값, 2개 ---------- */
+.form-segmented {
+  display: flex;
+  gap: 6px;
+}
+.form-segmented__option {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 9px 6px;
+  min-height: var(--touch-target-pc);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-body-size);
+  font-weight: 600;
+  background: var(--color-surface);
+  color: var(--color-text-default);
+  border: 1px solid var(--color-border-default);
+  cursor: pointer;
+}
+.form-segmented__option.is-active {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-color: var(--color-primary);
+}
+
+/* ---------- RadioGroup(CMP-SEL-002) — 원칙9: 고정 업무값, 2~5개 ---------- */
+.form-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-size: var(--font-body-size);
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+.form-radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+
+/* ---------- Checkbox(CMP-TGL-002) — 원칙9: 동의류 단일 참/거짓 ---------- */
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch-target-pc);
+  cursor: pointer;
+}
+.form-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+.form-checkbox__label {
+  font-size: var(--font-body-size);
+  color: var(--color-text-default);
+}
+
+/* ---------- Switch(CMP-TGL-001) — 원칙9: 즉시 반영되는 on/off ---------- */
+.form-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.form-switch__track {
+  width: 38px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-neutral-300);
+  position: relative;
+  transition: background-color .1s ease;
+}
+.form-switch__track.is-on {
+  background: var(--color-primary);
+}
+.form-switch__thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left .1s ease;
+}
+.form-switch__track.is-on .form-switch__thumb {
+  left: 18px;
+}
+
+/* 상태 override(색) 선언은 components/form.css로 이동 — 커서만 여기 남음 */
+.form-select.is-locked, .form-date.is-locked,
+.form-select.is-disabled, .form-date.is-disabled,
+.form-segmented__option.is-disabled, .form-radio-option.is-disabled,
+.form-checkbox.is-disabled, .form-switch.is-disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- Mobile+Tablet(0~1023px): 큰 터치 영역(원칙10, ADR-0136으로 Tablet까지 확장) ---------- */
+@media (max-width: 1023px) {
+  .form-select, .form-date { min-height: var(--touch-target-mobile); }
+  .form-segmented__option { min-height: var(--touch-target-mobile); padding: 13px 6px; }
+  .form-radio-option, .form-checkbox, .form-switch { min-height: var(--touch-target-mobile); }
+  .form-switch__track { width: 46px; height: 26px; }
+  .form-switch__thumb { width: 22px; height: 22px; }
+  .form-switch__track.is-on .form-switch__thumb { left: 22px; }
+}

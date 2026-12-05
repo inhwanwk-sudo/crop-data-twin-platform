@@ -1,0 +1,159 @@
+/* SCR-HOME-M-01 (mobile, one column of cards). Tokens only. Touch targets >= 44px (buttons 48px), body text >= 16px
+   (screen spec: 모바일 390px 1열 카드, 탭 영역 44px 이상, 본문 16px 이상). Colour is never the only signal: badges carry text. */
+.hm-page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 16px;
+}
+.hm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.hm-head h1 {
+  margin: 0;
+}
+.hm-sub,
+.hm-meta {
+  margin: 0;
+  color: var(--color-neutral-700);
+  font-size: 16px;
+}
+.hm-section {
+  display: grid;
+  gap: var(--space-3);
+}
+.hm-section h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.hm-empty {
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.hm-offline {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-bg);
+  color: var(--color-text-strong);
+}
+.hm-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-size: 16px;
+}
+.hm-card--late {
+  border-color: var(--color-warning);
+  box-shadow: inset 4px 0 0 var(--color-warning);
+}
+.hm-card.is-done {
+  background: var(--color-surface-sunken);
+}
+.hm-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.hm-card h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.hm-badge {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-100);
+  color: var(--color-text-strong);
+  font-size: 14px;
+  font-weight: 700;
+}
+.hm-badge--warn {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.hm-badge--done {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.hm-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.hm-dl dt {
+  color: var(--color-neutral-700);
+}
+.hm-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.hm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.hm-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+.hm-btn--outline {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+.hm-btn--text {
+  background: none;
+  color: var(--color-info);
+  text-decoration: underline;
+}
+.hm-btn--wide {
+  width: 100%;
+}
+.hm-ext {
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+.hm-ext__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.hm-bottom {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-3) 0;
+  background: var(--color-surface-sunken, var(--color-surface));
+}
+.hm-kpi-extra h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 16px;
+}

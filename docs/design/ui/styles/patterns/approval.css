@@ -1,0 +1,69 @@
+/*
+ * 영농경영플랫폼 Approval Pattern v1.0 (ADR-0130 결정4·5에서 분리, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css, components/card.css, patterns/workflow.css 다음에 로드한다.
+ *
+ * ApprovalPanel(CMP-CPX-004 확장) · DiffViewer(CMP-CPX-003)
+ * 대상 화면(ADR-0133 Approval 분류): SCR-QUAL-02, SCR-STORE-03, SCR-CLOSE-02.
+ * AuditTimeline은 이 Pattern도 쓰지만 patterns/workflow.css가 대표로 정의한다(중복 없음,
+ * 이 파일을 쓰는 화면은 반드시 workflow.css도 함께 로드한다).
+ *
+ * ADR-0134: `.approval-panel`의 표면은 components/card.css가 그룹 선언한다(중복 제거).
+ */
+
+/* ================= ApprovalPanel(CMP-CPX-004 확장) ================= */
+.approval-panel {
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+}
+.approval-panel__title {
+  font-family: var(--font-family-base);
+  font-size: var(--font-label-size);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+.approval-panel__actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+.approval-panel.is-locked {
+  background: var(--color-neutral-100);
+}
+.approval-panel__locked-msg {
+  font-family: var(--font-family-base);
+  font-size: var(--font-helper-size);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+}
+
+/* ================= DiffViewer(CMP-CPX-003) ================= */
+.diff-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.diff-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-family-base);
+  font-size: var(--font-body-size);
+}
+.diff-row__label {
+  flex: 0 0 90px;
+  font-size: var(--font-label-size);
+  color: var(--color-text-muted);
+}
+.diff-before {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-border-strong);
+}
+.diff-arrow {
+  color: var(--color-text-muted);
+}
+.diff-after {
+  color: var(--color-success);
+  font-weight: 700;
+}

@@ -1,0 +1,56 @@
+/* SCR-LABOR-01 (PC list + detail panel pattern, ADR-0115) and the reusable labor components. Tokens only
+   (docs/design/ui/design-tokens.css). Secondary text uses neutral-700 (text-muted is below AA). Status is text + colour, never colour alone. */
+.lb-page { display: grid; gap: var(--space-4); }
+.lb-lead, .lb-hint { color: var(--color-neutral-700); font-size: 13px; }
+.lb-status { padding: var(--space-3); border: 1px solid var(--color-success-border); background: var(--color-success-bg); border-radius: var(--radius-md); color: var(--color-text-strong); }
+.lb-box { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-surface); }
+.lb-box h2 { font-size: var(--font-section-title-size); }
+.lb-box ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); }
+.lb-filter { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-surface); }
+.lb-filter .form-field { min-width: 170px; }
+.lb-filter select.form-control, .lb-form select.form-control { width: 100%; }
+.lb-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.lb-actions--end { justify-content: flex-end; }
+.lb-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; }
+.lb-row .form-field { flex: 1 1 200px; }
+.lb-split { display: grid; grid-template-columns: minmax(0, 62fr) minmax(320px, 38fr); gap: var(--space-5); align-items: start; }
+.lb-split:has(> .lb-main:only-child) { grid-template-columns: minmax(0, 1fr); }
+.lb-main { display: grid; gap: var(--space-3); min-width: 0; }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.lb-empty { padding: var(--space-5); color: var(--color-neutral-700); text-align: center; }
+.lb-form { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface); }
+.lb-form fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.lb-form legend { font-weight: 700; color: var(--color-text-strong); padding: 0; margin-bottom: var(--space-1); }
+.lb-radio { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.lb-notice { padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-sunken); color: var(--color-text-strong); font-size: 13px; }
+.lb-table { width: 100%; border-collapse: collapse; font-size: var(--font-table-size); }
+.lb-table th, .lb-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border-subtle); text-align: left; vertical-align: middle; }
+.lb-table th { background: var(--color-surface-sunken); color: var(--color-text-strong); font-weight: 700; }
+.lb-table .num { text-align: right; }
+.lb-table tr.is-selected td { background: var(--color-primary-subtle); }
+.lb-table tr.is-ended td { color: var(--color-neutral-700); }
+.lb-link { padding: 0; border: 0; background: none; color: var(--color-info); font: inherit; text-decoration: underline; cursor: pointer; }
+.lb-badge { display: inline-block; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--color-neutral-100); color: var(--color-text-strong); font-size: 12px; font-weight: 700; }
+.lb-badge--on { background: var(--color-success-bg); color: var(--color-success); }
+.lb-badge--warn { background: var(--color-warning-bg); color: var(--color-warning); }
+.lb-panel { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface); }
+.lb-panel h2 { font-size: var(--font-section-title-size); }
+.lb-panel h2:focus, .lb-page h1:focus { outline: none; }
+.lb-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: 0; }
+.lb-dl dt { color: var(--color-neutral-700); }
+.lb-dl dd { margin: 0; overflow-wrap: anywhere; }
+.lb-inline { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.lb-inline textarea.form-control, .lb-box textarea.form-control, .lb-form textarea.form-control { height: auto; min-height: 72px; padding: var(--space-2) var(--space-3); font: inherit; resize: vertical; }
+@media (max-width: 1023px) { .lb-split, .lb-split:has(> .lb-main:only-child) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) {
+  .lb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .lb-table, .lb-table tbody, .lb-table tr, .lb-table td { display: block; }
+  .lb-table tr { margin-bottom: var(--space-3); padding: var(--space-2); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); }
+  .lb-table td { border: 0; padding: var(--space-1) var(--space-2); text-align: left; }
+  .lb-table td[data-label]::before { content: attr(data-label) ': '; color: var(--color-neutral-700); }
+  .lb-table .num { text-align: left; }
+  .lb-link, .lb-form input, .lb-form select, .lb-box input, .lb-filter select { min-height: 44px; }
+  .lb-link { padding: var(--space-2) 0; }
+  .lb-dl { grid-template-columns: 1fr; }
+}
+.lb-fields { display: grid; gap: var(--space-3); }

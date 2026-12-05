@@ -1,0 +1,93 @@
+/*
+ * 영농경영플랫폼 Reset / Base Foundation v1.0 (ADR-0119)
+ * tokens.css 다음에 로드한다. 레이아웃·업무 기능과 무관한 브라우저 기본값 정리만 한다.
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background: var(--color-bg-app);
+  color: var(--color-text-default);
+  line-height: var(--font-body-line);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--color-info);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+a:focus-visible {
+  outline: 2px solid var(--color-primary-border);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-primary-border);
+  outline-offset: 1px;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: var(--font-body-size);
+  color: var(--color-text-default);
+}
+
+/* Placeholder: 항상 muted, 기울임 사용하지 않음(가독성) */
+::placeholder {
+  color: var(--color-placeholder-text);
+  opacity: 1;
+  font-style: normal;
+}
+
+/* Disabled 입력/버튼 공통 */
+input:disabled, select:disabled, textarea:disabled, button:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: var(--color-disabled-border);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}

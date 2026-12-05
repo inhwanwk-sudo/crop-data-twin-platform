@@ -1,0 +1,13 @@
+{
+ "frs": [
+  "FR-AUTH-05",
+  "FR-AUTH-25",
+  "FR-DISASTER-02",
+  "FR-STORE-03"
+ ],
+ "junit": [
+  "reports/junit-first-WO-440-full.xml",
+  "reports/junit-fe-e2e-WO-506-A.xml",
+  "reports/junit-fe-unit-WO-441.xml"
+ ]
+}

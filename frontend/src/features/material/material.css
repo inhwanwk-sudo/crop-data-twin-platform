@@ -1,0 +1,297 @@
+/* SCR-MATERIAL-01 (PC list + detail panel pattern, ADR-0115) and the material rows of SCR-WORK-M-01 (mobile). Tokens only.
+   Secondary text uses neutral-700 (text-muted is below AA). Status is always text + colour, never colour alone. */
+.mt-page {
+  display: grid;
+  gap: var(--space-4);
+}
+.mt-lead,
+.mt-hint {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.mt-status {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-success-border);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-strong);
+}
+.mt-status p,
+.mt-status ul {
+  margin: 0;
+}
+.mt-status ul {
+  padding-left: var(--space-4);
+}
+.mt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-border-default);
+  padding-bottom: var(--space-2);
+}
+.mt-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.mt-filter .form-field {
+  min-width: 170px;
+}
+.mt-page select.form-control,
+.mt-page input.form-control {
+  width: 100%;
+}
+.mt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.mt-actions--end {
+  justify-content: flex-end;
+}
+.mt-split {
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(320px, 38fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.mt-split:has(> .mt-main:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mt-main {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.mt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.mt-empty {
+  padding: var(--space-5);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.mt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-table-size);
+}
+.mt-table th,
+.mt-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+.mt-table th {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+.mt-table .num {
+  text-align: right;
+}
+.mt-table tr.is-selected td {
+  background: var(--color-primary-subtle);
+}
+.mt-table tr.is-low td {
+  background: var(--color-warning-bg);
+}
+.mt-table tr.is-low td:first-child {
+  box-shadow: inset 4px 0 0 var(--color-warning);
+}
+.mt-table tr.is-cancelled td {
+  color: var(--color-neutral-700);
+  text-decoration: line-through;
+}
+.mt-table--compact {
+  font-size: 12px;
+}
+.mt-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-info);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.mt-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-100);
+  color: var(--color-text-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+.mt-badge--low {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.mt-badge--ok {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.mt-panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.mt-panel h2,
+.mt-page h1:focus {
+  outline: none;
+}
+.mt-panel h2 {
+  font-size: var(--font-section-title-size);
+}
+.mt-panel h3,
+.mt-sum h3 {
+  font-size: 16px;
+}
+.mt-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.mt-dl dt {
+  color: var(--color-neutral-700);
+}
+.mt-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.mt-form {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.mt-form textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  resize: vertical;
+}
+.mt-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.mt-sum {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.mt-sum__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+.mt-sum__card {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.mt-sum__card dt {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.mt-sum__card dd {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--font-page-title-size);
+  font-weight: 700;
+}
+.mt-sum__tables {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* mobile host page (SCR-WORK-M-01 material rows): large targets, one column */
+.mt-mobile .form-control,
+.mt-mobile .btn,
+.mt-mobile select {
+  min-height: 44px;
+  font-size: 16px;
+}
+.mt-mobile .mt-form {
+  background: var(--color-surface);
+}
+
+@media (max-width: 1023px) {
+  .mt-split,
+  .mt-split:has(> .mt-main:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mt-sum__tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .mt-row2,
+  .mt-sum__cards {
+    grid-template-columns: 1fr;
+  }
+  .mt-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .mt-table,
+  .mt-table tbody,
+  .mt-table tr,
+  .mt-table td {
+    display: block;
+  }
+  .mt-table tr {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+  .mt-table td {
+    border: 0;
+    padding: var(--space-1) var(--space-2);
+    text-align: left;
+  }
+  .mt-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--color-neutral-700);
+  }
+  .mt-link,
+  .mt-actions .btn,
+  .mt-tabs .btn {
+    min-height: 44px;
+  }
+  .mt-dl {
+    grid-template-columns: 1fr;
+  }
+}

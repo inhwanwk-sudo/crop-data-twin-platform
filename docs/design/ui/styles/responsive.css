@@ -1,0 +1,42 @@
+/*
+ * 영농경영플랫폼 Responsive Breakpoint System v1.1 (ADR-0132, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css 다음에 로드한다. layout.css/patterns/master-detail.css가
+ * 이 파일의 Breakpoint 값을 그대로 복제해 쓴다(CSS 커스텀 속성은 @media 조건 안에서
+ * 읽을 수 없어 토큰화하지 못한다 — 아래 표가 모든 파일 공통의 "단일 소스"다).
+ *
+ * Breakpoint (리터럴 px, 전 파일 동일):
+ *   Mobile        0 ~  767px   (base, mobile-first)
+ *   Tablet      768 ~ 1023px
+ *   Desktop    1024 ~ 1439px
+ *   Wide Desktop  1440px 이상  (선택적 보정 레이어 — 새 구조 Tier 아님)
+ *
+ * Mobile 폭은 이 프로젝트에서 이미 전용 화면 트랙(_TemplateMobile_v2, ADR-0126/0131)이
+ * 담당한다. 이 파일의 Mobile 규칙은 "PC 화면이 실수로 이 폭까지 내려왔을 때" 깨지지
+ * 않게 하는 범용 유틸이며, 모바일 전용 화면의 UX를 대체하지 않는다.
+ *
+ * ADR-0134: `.form-grid`는 components/form.css 한 곳에만 둔다(이 파일과 반대 방향
+ * Breakpoint로 중복 정의돼 있던 충돌을 해소) — 여기서는 삭제. `.app-main--wide-cap`은
+ * "범용 유틸리티"로 성격이 달라 utilities.css로 옮겼다.
+ */
+
+/* ================= 가시성 유틸리티 ================= */
+.hide-mobile { display: none; }
+@media (min-width: 768px) {
+  .hide-mobile { display: initial; }
+}
+
+.show-mobile-only { display: initial; }
+@media (min-width: 768px) {
+  .show-mobile-only { display: none; }
+}
+
+.hide-tablet-down { display: none; }
+@media (min-width: 1024px) {
+  .hide-tablet-down { display: initial; }
+}
+
+.hide-desktop-up { display: initial; }
+@media (min-width: 1024px) {
+  .hide-desktop-up { display: none; }
+}
+

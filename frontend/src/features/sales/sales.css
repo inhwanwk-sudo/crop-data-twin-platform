@@ -1,0 +1,290 @@
+/* SCR-SALE-01/02/03 (PC; list + detail panel pattern of ADR-0115). Tokens only. Secondary text uses neutral-700 (text-muted is below AA).
+   Status is always text + colour, never colour alone. */
+.sl-page {
+  display: grid;
+  gap: var(--space-4);
+}
+.sl-lead,
+.sl-hint {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+  margin: 0;
+}
+.sl-reason {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+  margin: 0;
+}
+.sl-status {
+  padding: var(--space-3);
+  border: 1px solid var(--color-success-border);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-strong);
+}
+.sl-status p {
+  margin: 0;
+}
+.sl-context {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+.sl-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.sl-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.sl-filter .form-field {
+  min-width: 150px;
+}
+.sl-page select.form-control,
+.sl-page input.form-control {
+  width: 100%;
+}
+.sl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.sl-actions--end {
+  justify-content: flex-end;
+}
+.sl-split {
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(320px, 38fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.sl-split:has(> .sl-main:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sl-main {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.sl-empty {
+  padding: var(--space-5);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.sl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-table-size);
+}
+.sl-table th,
+.sl-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+.sl-table th {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+.sl-table .num {
+  text-align: right;
+}
+.sl-table tr.is-selected td {
+  background: var(--color-primary-subtle);
+}
+.sl-table tr.is-cancelled td {
+  color: var(--color-neutral-700);
+  text-decoration: line-through;
+}
+.sl-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-info);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.sl-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-100);
+  color: var(--color-text-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+.sl-badge--pending {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.sl-badge--confirmed {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.sl-panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.sl-panel h2 {
+  font-size: var(--font-section-title-size);
+}
+.sl-panel h2:focus,
+.sl-page h1:focus {
+  outline: none;
+}
+.sl-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.sl-dl dt {
+  color: var(--color-neutral-700);
+}
+.sl-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sl-form {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.sl-form--page {
+  max-width: 820px;
+}
+.sl-form textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  resize: vertical;
+}
+.sl-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.sl-check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.sl-ext {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-neutral-700);
+}
+.sl-ext h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.sl-bars {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sl-bars li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 140px;
+  gap: var(--space-3);
+  align-items: center;
+}
+.sl-bar {
+  display: block;
+  height: 14px;
+  min-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+}
+.sl-bar--neg {
+  background: var(--color-warning);
+}
+.sl-sec {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.sl-sec h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+
+@media (max-width: 1023px) {
+  .sl-split,
+  .sl-split:has(> .sl-main:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .sl-row2 {
+    grid-template-columns: 1fr;
+  }
+  .sl-bars li {
+    grid-template-columns: 1fr;
+  }
+  .sl-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .sl-table,
+  .sl-table tbody,
+  .sl-table tr,
+  .sl-table td {
+    display: block;
+  }
+  .sl-table tr {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+  .sl-table td {
+    border: 0;
+    padding: var(--space-1) var(--space-2);
+    text-align: left;
+  }
+  .sl-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--color-neutral-700);
+  }
+  .sl-link,
+  .sl-actions .btn {
+    min-height: 44px;
+  }
+  .sl-dl {
+    grid-template-columns: 1fr;
+  }
+}

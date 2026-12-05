@@ -1,0 +1,260 @@
+# CI for the crop-data-twin platform (WO-019; ADR-0155, ADR-0157, docs/traceability/CONVENTION.md section 6,
+# test strategy section 10).
+#
+# Stages (test strategy section 10):
+#   pull_request            UT (all) + IT of the changed areas + QA gate tests + smoke E2E + trace_check (dry-run)
+#   schedule (nightly)      everything: all UT/IT, QA gate, FE unit, full E2E (the E2E specs include the axe a11y checks)
+#   push to main            same as PR but with ALL integration tests, then trace_check dry-run + matrix render check
+#   release (tag v* / manual stage=release)  nightly set + NFR gate (every TC-NFR case must pass)
+#
+# Safety rules (user decision 2026-11-18, PD-21):
+#   * The database is a throwaway PostGIS service container of the job. The production farm_db is never reachable and
+#     NO repository secret is used (a QA test asserts that the secrets context is never referenced in this file).
+#   * Tests build a temporary schema test_<random> and drop it at the end, exactly as on a developer machine.
+#   * A first-run failure stays a failure: there is no retry step and no `continue-on-error` on a test step.
+#
+# NOT verified here: this file was written and only syntax-checked locally. The repository remote and GitHub Actions are
+# the user's to enable, so no run of this workflow has happened.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  schedule:
+    - cron: "17 18 * * *" # 03:17 Asia/Seoul every day (GitHub cron is UTC)
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "pr | nightly | release"
+        required: false
+        default: nightly
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "24"
+  # PR = changed-area integration tests only; everything else runs all of them.
+  FULL_SUITE: ${{ github.event_name != 'pull_request' && 'true' || 'false' }}
+  IS_RELEASE: ${{ (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.stage == 'release') }}
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        # PostgreSQL 15 + PostGIS 3.4, amd64. Tag existence checked against Docker Hub on 2026-11-19.
+        image: postgis/postgis:15-3.4
+        env:
+          POSTGRES_PASSWORD: ci-service-only # throwaway container password, reachable only from this job
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PG_SUPER_PASSWORD: ci-service-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needed for the changed-files diff on pull requests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install Python dependencies
+        # python-docx / PyYAML are used by tests/qa only (document-vs-seed checks, workflow syntax check).
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt python-docx==1.2.0 PyYAML==6.0.3
+      - name: Prepare throwaway database
+        run: bash .github/scripts/db_bootstrap.sh
+      - name: Lint (ruff)
+        run: ruff check backend tests/backend tests/qa scripts/ci_select_tests.py scripts/nfr_gate.py
+      - name: Type check (mypy)
+        run: cd backend && mypy app
+      - name: Unit tests (all) and QA gate tests (route linter, permission matrix, CI tools)
+        run: |
+          mkdir -p reports
+          python -m pytest tests/backend/unit tests/qa -p no:cacheprovider --junitxml=reports/junit-be-unit-qa.xml
+      - name: DB schema tests
+        run: python -m pytest tests/backend/db -p no:cacheprovider --junitxml=reports/junit-be-db.xml
+      - name: Integration tests (changed areas on pull requests, all otherwise)
+        run: |
+          if [ "$FULL_SUITE" = "true" ]; then
+            targets="tests/backend/integration"
+          else
+            base="${{ github.event.pull_request.base.sha }}"
+            targets="$(git diff --name-only "$base"...HEAD | python scripts/ci_select_tests.py)"
+          fi
+          echo "integration targets: ${targets:-none}"
+          if [ -n "$targets" ]; then
+            python -m pytest $targets -p no:cacheprovider --junitxml=reports/junit-be-it.xml
+          else
+            echo "no backend area changed: integration tests skipped for this pull request"
+          fi
+      - name: Orphan temporary schemas must be zero
+        run: cd backend && python -m app.db.sweep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-backend
+          path: reports/junit-be-*.xml
+          if-no-files-found: ignore
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        run: npm ci
+        working-directory: frontend
+      - name: Type check
+        run: npm run typecheck
+        working-directory: frontend
+      - name: Unit tests (Vitest; JUnit goes to reports/junit-fe-unit.xml)
+        run: npm test
+        working-directory: frontend
+      - name: Build
+        run: npm run build
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-frontend-unit
+          path: reports/junit-fe-unit.xml
+          if-no-files-found: ignore
+
+  e2e:
+    # Smoke on every pull request, the full set (which includes the axe accessibility checks) on push/nightly/release.
+    # The specs run against the Vite dev server in mock-API mode (frontend/playwright.config.ts). The real-backend
+    # smoke chain runs in the separate smoke-real job (WO-435); other *.real.ts specs are not wired into CI.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Quick mock-API smoke (pull request) - login and shell only; the real five-flow smoke is the smoke-real job
+        if: github.event_name == 'pull_request'
+        run: npx playwright test login_smoke shell_me
+        working-directory: frontend
+      - name: Full E2E incl. accessibility (push, nightly, release)
+        if: github.event_name != 'pull_request'
+        run: npx playwright test
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-frontend-e2e
+          path: reports/junit-fe-e2e.xml
+          if-no-files-found: ignore
+
+  smoke-real:
+    # Test strategy section 6 / QA-D-097 (WO-435): the five core business flows (signup to crop cycle, work to cost,
+    # harvest to payment, profit and breakeven, month close and reopen) as ONE chain on a single crop_cycle_id against the
+    # REAL backend. Runs on every event, so on every pull request. A failure fails the job (no retry, no continue-on-error).
+    # The e2e job above stays in mock-API mode; the folder tests/frontend/e2e/smoke holds *.real.ts only, which the mock
+    # config does not match, so the real spec is started by its driver (scripts/ci_real_smoke.sh), not by `playwright test smoke`.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgis/postgis:15-3.4
+        env:
+          POSTGRES_PASSWORD: ci-service-only # throwaway container password, reachable only from this job
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PG_SUPER_PASSWORD: ci-service-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+      - run: npm ci
+        working-directory: frontend
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Prepare throwaway database (random passwords and JWT key, masked, via GITHUB_ENV)
+        run: bash .github/scripts/db_bootstrap.sh
+      - name: Real-backend smoke - five core flows in one chain
+        run: bash scripts/ci_real_smoke.sh smoke_w5_chain.real.ts junit-fe-real-smoke.xml
+      - name: Orphan temporary schemas must be zero
+        if: always()
+        run: cd backend && python -m app.db.sweep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-frontend-real-smoke
+          path: reports/junit-fe-real-smoke.xml
+          if-no-files-found: ignore
+
+  trace:
+    # CONVENTION section 6: trace_check dry-run; a Core defect exits 1 and fails the build.
+    needs: [backend, frontend, e2e, smoke-real]
+    if: always() && needs.backend.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: junit-*
+          path: reports
+          merge-multiple: true
+      - name: trace_check (dry-run, no write)
+        run: python scripts/trace_check.py
+      - name: Matrix view is in sync with matrix.csv
+        run: python scripts/trace_render.py --check
+      - name: Release gate - every NFR case must pass
+        if: env.IS_RELEASE == 'true'
+        run: python scripts/nfr_gate.py
+      - name: Status refresh preview (merge to main only; the file is NOT committed by CI)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          python scripts/trace_check.py --write || true
+          git --no-pager diff --stat -- docs/traceability/matrix.csv docs/TRACEABILITY_MATRIX.md
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: matrix-refresh
+          path: |
+            docs/traceability/matrix.csv
+            docs/TRACEABILITY_MATRIX.md

@@ -1,0 +1,31 @@
+/*
+ * 영농경영플랫폼 Utilities v1.0 (ADR-0134)
+ * tokens.css 다음에 로드한다.
+ *
+ * 화면 전용이 아닌, 여러 곳에서 재사용할 수 있는 작은 범용 클래스만 둔다. 이 세션이
+ * 실제로 중복해 쓰던 것만 여기로 뽑았다 — 쓰임이 확인되지 않은 유틸리티는 미리
+ * 지어내지 않는다.
+ */
+
+/* ---------- 시각적으로만 숨김(스크린리더는 읽음) ----------
+   components/input.css의 `.form-required-sr`(필수 표시 보조 텍스트)가 쓰던 패턴을
+   여기로 올렸다 — 같은 선언을 그룹 셀렉터로 공유한다(중복 제거). */
+.sr-only,
+.form-required-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- Wide Desktop(1440px+) 콘텐츠 폭 보정 ---------- */
+.app-main--wide-cap {
+  width: 100%;
+}
+@media (min-width: 1440px) {
+  .app-main--wide-cap {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+}

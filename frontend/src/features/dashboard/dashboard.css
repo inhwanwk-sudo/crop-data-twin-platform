@@ -1,0 +1,150 @@
+/* SCR-HOME-PC-01 (PC: summary cards in two-plus columns, tablet: one column; mobile goes to SCR-HOME-M-01). Tokens only. Secondary text uses neutral-700
+   (text-muted is below AA). Status is always text + colour, never colour alone. */
+.dh-page {
+  display: grid;
+  gap: var(--space-4);
+}
+.dh-lead,
+.dh-hint,
+.dh-sub {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+  margin: 0;
+}
+.dh-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.dh-filter .form-field {
+  min-width: 160px;
+}
+.dh-page select.form-control {
+  width: 100%;
+}
+.dh-empty {
+  padding: var(--space-5);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.dh-primary,
+.dh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.dh-sec {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.dh-sec h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+.dh-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dh-card {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.dh-label {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.dh-value {
+  font-size: 20px;
+  color: var(--color-text-strong);
+  overflow-wrap: anywhere;
+}
+.dh-neg {
+  color: var(--color-danger);
+}
+.dh-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  font-size: 14px;
+  font-weight: 700;
+}
+.dh-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dh-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: baseline;
+}
+.dh-bars {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dh-bars li {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 140px;
+  align-items: center;
+  gap: var(--space-3);
+}
+.dh-bar {
+  display: block;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-success);
+}
+.dh-bar--neg {
+  background: var(--color-danger);
+}
+.dh-scroll {
+  overflow-x: auto;
+}
+.dh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-table-size);
+}
+.dh-table th,
+.dh-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+.dh-table thead th {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+.dh-table .num {
+  text-align: right;
+}

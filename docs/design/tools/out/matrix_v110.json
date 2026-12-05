@@ -1,0 +1,856 @@
+{
+ "roles": [
+  "FARM_OWNER",
+  "FARM_MANAGER",
+  "FIELD_WORKER",
+  "SALES_MANAGER",
+  "ACCOUNT_MANAGER",
+  "CONSULTANT",
+  "SYS_ADMIN"
+ ],
+ "short": {
+  "FARM_OWNER": "FO",
+  "FARM_MANAGER": "FM",
+  "FIELD_WORKER": "FW",
+  "SALES_MANAGER": "SM",
+  "ACCOUNT_MANAGER": "AM",
+  "CONSULTANT": "CO",
+  "SYS_ADMIN": "SA"
+ },
+ "codes": [
+  [
+   "ACCOUNT_CONVERT",
+   "CONVERT",
+   "스펙 권한"
+  ],
+  [
+   "ACCOUNT_CREATE",
+   "CREATE",
+   "스펙 권한"
+  ],
+  [
+   "ACCOUNT_INVITE",
+   "INVITE",
+   "스펙 권한"
+  ],
+  [
+   "ACCOUNT_MANAGE",
+   "MANAGE",
+   "스펙 권한"
+  ],
+  [
+   "ACCOUNT_VERIFY",
+   "VERIFY",
+   "제안"
+  ],
+  [
+   "AUTH_ROLE_GRANT",
+   "MANAGE",
+   "스펙 권한"
+  ],
+  [
+   "CLOSE_PERIOD_CLOSE",
+   "CLOSE",
+   "스펙 권한"
+  ],
+  [
+   "CLOSE_PERIOD_REOPEN",
+   "REOPEN",
+   "스펙 권한 · v1.9(ADR-0109)"
+  ],
+  [
+   "CODE_MASTER_MANAGE",
+   "MANAGE",
+   "명시(매핑표)"
+  ],
+  [
+   "CODE_MASTER_VIEW",
+   "VIEW",
+   "스펙 권한"
+  ],
+  [
+   "CONSENT_MANAGE",
+   "MANAGE",
+   "명시(매핑표)"
+  ],
+  [
+   "CONSENT_VIEW",
+   "VIEW",
+   "명시(매핑표)"
+  ],
+  [
+   "COST_CREATE",
+   "CREATE",
+   "명시(매핑표)"
+  ],
+  [
+   "COST_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "CROP_CYCLE_CREATE",
+   "CREATE",
+   "제안"
+  ],
+  [
+   "CROP_CYCLE_UPDATE",
+   "UPDATE",
+   "제안"
+  ],
+  [
+   "CROP_CYCLE_VIEW",
+   "VIEW",
+   "스펙 권한"
+  ],
+  [
+   "DATA_SOURCE_MANAGE",
+   "MANAGE",
+   "제안"
+  ],
+  [
+   "DATA_SOURCE_VIEW",
+   "VIEW",
+   "제안"
+  ],
+  [
+   "DISASTER_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "DISASTER_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "EQUIPMENT_CREATE",
+   "CREATE",
+   "제안"
+  ],
+  [
+   "EQUIPMENT_MANAGE",
+   "MANAGE",
+   "제안"
+  ],
+  [
+   "EQUIPMENT_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "FIELD_CREATE",
+   "CREATE",
+   "제안"
+  ],
+  [
+   "FIELD_LEASE_MANAGE",
+   "MANAGE",
+   "제안"
+  ],
+  [
+   "FIELD_UPDATE",
+   "UPDATE",
+   "제안"
+  ],
+  [
+   "FIELD_VIEW",
+   "VIEW",
+   "스펙 권한"
+  ],
+  [
+   "GROWTH_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "GROWTH_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "HARVEST_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "HARVEST_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "LABOR_CREATE",
+   "CREATE",
+   "제안"
+  ],
+  [
+   "LABOR_MANAGE",
+   "MANAGE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "LABOR_VIEW",
+   "VIEW",
+   "제안"
+  ],
+  [
+   "MARKET_RISK_CREATE",
+   "CREATE",
+   "스펙 권한"
+  ],
+  [
+   "MARKET_RISK_VIEW",
+   "VIEW",
+   "스펙 권한"
+  ],
+  [
+   "MATERIAL_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "MATERIAL_MANAGE",
+   "MANAGE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "MATERIAL_VIEW",
+   "VIEW",
+   "제안"
+  ],
+  [
+   "PEST_DISEASE_APPROVE",
+   "APPROVE",
+   "명시(매핑표)"
+  ],
+  [
+   "PEST_DISEASE_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "PEST_DISEASE_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "PROFIT_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "QUALITY_APPROVE",
+   "APPROVE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "QUALITY_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "QUALITY_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "SALES_CANCEL",
+   "CANCEL",
+   "명시(매핑표)"
+  ],
+  [
+   "SALES_CONFIRM",
+   "CONFIRM",
+   "명시(매핑표)"
+  ],
+  [
+   "SALES_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "SALES_VIEW",
+   "VIEW",
+   "스펙 권한"
+  ],
+  [
+   "SETTLEMENT_CANCEL",
+   "CANCEL",
+   "명시(매핑표)"
+  ],
+  [
+   "SETTLEMENT_CONFIRM",
+   "CONFIRM",
+   "명시(매핑표)"
+  ],
+  [
+   "SETTLEMENT_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "SETTLEMENT_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "STORAGE_APPROVE",
+   "APPROVE",
+   "명시(매핑표)"
+  ],
+  [
+   "STORAGE_CREATE",
+   "CREATE",
+   "와이어프레임·스펙"
+  ],
+  [
+   "STORAGE_VIEW",
+   "VIEW",
+   "와이어프레임·스펙"
+  ],
+  [
+   "WORK_LOG_CREATE",
+   "CREATE",
+   "스펙 권한"
+  ],
+  [
+   "WORK_LOG_UPDATE",
+   "UPDATE",
+   "명시(매핑표)"
+  ],
+  [
+   "WORK_LOG_VIEW",
+   "VIEW",
+   "스펙 권한"
+  ],
+  [
+   "WORK_PLAN_CREATE",
+   "CREATE",
+   "제안"
+  ],
+  [
+   "WORK_PLAN_REASSIGN",
+   "REASSIGN",
+   "제안"
+  ],
+  [
+   "WORK_PLAN_UPDATE",
+   "UPDATE",
+   "스펙 권한"
+  ],
+  [
+   "WORK_PLAN_VIEW",
+   "VIEW",
+   "스펙 권한"
+  ],
+  [
+   "CLOSE_PERIOD_REOPEN_REQUEST",
+   "REQUEST",
+   "스펙 권한"
+  ],
+  [
+   "ACCOUNT_PASSWORD_RESET",
+   "RESET",
+   "신규 v1.9(ADR-0091)"
+  ],
+  [
+   "ACCOUNT_UNLOCK",
+   "UNLOCK",
+   "신규 v1.9(ADR-0091)"
+  ],
+  [
+   "FIELD_ASSIGN",
+   "ASSIGN",
+   "신규 v1.9(ADR-0108)"
+  ],
+  [
+   "NAV_MENU_MANAGE",
+   "MANAGE",
+   "명시"
+  ],
+  [
+   "OTP_PROVIDER_MANAGE",
+   "MANAGE",
+   "신규 v1.11(ADR-0156)"
+  ]
+ ],
+ "assign": {
+  "ACCOUNT_CONVERT": [
+   "FO",
+   "AM"
+  ],
+  "ACCOUNT_CREATE": [
+   "FO",
+   "FM",
+   "FW",
+   "SM",
+   "AM",
+   "CO",
+   "SA"
+  ],
+  "ACCOUNT_INVITE": [
+   "FO",
+   "AM"
+  ],
+  "ACCOUNT_MANAGE": [
+   "FO",
+   "AM"
+  ],
+  "ACCOUNT_VERIFY": [
+   "FO",
+   "AM"
+  ],
+  "AUTH_ROLE_GRANT": [
+   "FO",
+   "SA"
+  ],
+  "CLOSE_PERIOD_CLOSE": [
+   "FO"
+  ],
+  "CLOSE_PERIOD_REOPEN": [
+   "FO",
+   "SA"
+  ],
+  "CODE_MASTER_MANAGE": [
+   "FO",
+   "SA"
+  ],
+  "CODE_MASTER_VIEW": [
+   "FO",
+   "FM",
+   "SM",
+   "AM",
+   "CO",
+   "SA"
+  ],
+  "CONSENT_MANAGE": [
+   "FO"
+  ],
+  "CONSENT_VIEW": [
+   "FO",
+   "AM"
+  ],
+  "COST_CREATE": [
+   "FO",
+   "FM"
+  ],
+  "COST_VIEW": [
+   "FO",
+   "FM",
+   "AM"
+  ],
+  "CROP_CYCLE_CREATE": [
+   "FO",
+   "FM"
+  ],
+  "CROP_CYCLE_UPDATE": [
+   "FO",
+   "FM"
+  ],
+  "CROP_CYCLE_VIEW": [
+   "FO",
+   "FM",
+   "FW",
+   "SM",
+   "AM",
+   "CO"
+  ],
+  "DATA_SOURCE_MANAGE": [
+   "FO",
+   "SA"
+  ],
+  "DATA_SOURCE_VIEW": [
+   "FO",
+   "FM",
+   "SM",
+   "AM",
+   "CO",
+   "SA"
+  ],
+  "DISASTER_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "DISASTER_VIEW": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "EQUIPMENT_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "EQUIPMENT_MANAGE": [
+   "FO",
+   "FM"
+  ],
+  "EQUIPMENT_VIEW": [
+   "FO",
+   "FM",
+   "AM"
+  ],
+  "FIELD_CREATE": [
+   "FO",
+   "FM"
+  ],
+  "FIELD_LEASE_MANAGE": [
+   "FO",
+   "FM"
+  ],
+  "FIELD_UPDATE": [
+   "FO",
+   "FM"
+  ],
+  "FIELD_VIEW": [
+   "FO",
+   "FM",
+   "FW",
+   "CO"
+  ],
+  "GROWTH_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "GROWTH_VIEW": [
+   "FO",
+   "FM",
+   "FW",
+   "CO"
+  ],
+  "HARVEST_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "HARVEST_VIEW": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "LABOR_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "LABOR_MANAGE": [
+   "FO",
+   "FM"
+  ],
+  "LABOR_VIEW": [
+   "FO",
+   "FM",
+   "AM"
+  ],
+  "MARKET_RISK_CREATE": [
+   "FO",
+   "SM"
+  ],
+  "MARKET_RISK_VIEW": [
+   "FO",
+   "FM",
+   "SM"
+  ],
+  "MATERIAL_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "MATERIAL_MANAGE": [
+   "FO",
+   "FM"
+  ],
+  "MATERIAL_VIEW": [
+   "FO",
+   "FM",
+   "AM"
+  ],
+  "PEST_DISEASE_APPROVE": [
+   "FO",
+   "FM"
+  ],
+  "PEST_DISEASE_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "PEST_DISEASE_VIEW": [
+   "FO",
+   "FM",
+   "FW",
+   "CO"
+  ],
+  "PROFIT_VIEW": [
+   "FO",
+   "FM",
+   "SM",
+   "AM"
+  ],
+  "QUALITY_APPROVE": [
+   "FO",
+   "FM"
+  ],
+  "QUALITY_CREATE": [
+   "FO",
+   "FM"
+  ],
+  "QUALITY_VIEW": [
+   "FO",
+   "FM",
+   "SM",
+   "CO"
+  ],
+  "SALES_CANCEL": [
+   "FO"
+  ],
+  "SALES_CONFIRM": [
+   "FO",
+   "SM"
+  ],
+  "SALES_CREATE": [
+   "FO",
+   "FM",
+   "SM"
+  ],
+  "SALES_VIEW": [
+   "FO",
+   "FM",
+   "SM",
+   "AM"
+  ],
+  "SETTLEMENT_CANCEL": [
+   "FO"
+  ],
+  "SETTLEMENT_CONFIRM": [
+   "FO",
+   "SM",
+   "AM"
+  ],
+  "SETTLEMENT_CREATE": [
+   "FO",
+   "AM"
+  ],
+  "SETTLEMENT_VIEW": [
+   "FO",
+   "AM"
+  ],
+  "STORAGE_APPROVE": [
+   "FO",
+   "FM"
+  ],
+  "STORAGE_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "STORAGE_VIEW": [
+   "FO",
+   "FM",
+   "FW",
+   "CO"
+  ],
+  "WORK_LOG_CREATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "WORK_LOG_UPDATE": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "WORK_LOG_VIEW": [
+   "FO",
+   "FM",
+   "FW",
+   "CO"
+  ],
+  "WORK_PLAN_CREATE": [
+   "FO",
+   "FM"
+  ],
+  "WORK_PLAN_REASSIGN": [
+   "FO",
+   "FM"
+  ],
+  "WORK_PLAN_UPDATE": [
+   "FO",
+   "FM"
+  ],
+  "WORK_PLAN_VIEW": [
+   "FO",
+   "FM",
+   "FW"
+  ],
+  "CLOSE_PERIOD_REOPEN_REQUEST": [
+   "FO",
+   "FM"
+  ],
+  "ACCOUNT_PASSWORD_RESET": [
+   "FO",
+   "SA"
+  ],
+  "ACCOUNT_UNLOCK": [
+   "SA"
+  ],
+  "FIELD_ASSIGN": [
+   "FO",
+   "FM"
+  ],
+  "NAV_MENU_MANAGE": [
+   "FO",
+   "SA"
+  ],
+  "OTP_PROVIDER_MANAGE": [
+   "SA"
+  ]
+ },
+ "basis": {
+  "ACCOUNT_CONVERT": "스펙 권한",
+  "ACCOUNT_CREATE": "스펙 권한",
+  "ACCOUNT_INVITE": "스펙 권한",
+  "ACCOUNT_MANAGE": "스펙 권한",
+  "ACCOUNT_VERIFY": "제안",
+  "AUTH_ROLE_GRANT": "스펙 권한",
+  "CLOSE_PERIOD_CLOSE": "스펙 권한",
+  "CLOSE_PERIOD_REOPEN": "스펙 권한 · v1.9(ADR-0109)",
+  "CODE_MASTER_MANAGE": "명시(매핑표)",
+  "CODE_MASTER_VIEW": "스펙 권한",
+  "CONSENT_MANAGE": "명시(매핑표)",
+  "CONSENT_VIEW": "명시(매핑표)",
+  "COST_CREATE": "명시(매핑표)",
+  "COST_VIEW": "와이어프레임·스펙",
+  "CROP_CYCLE_CREATE": "제안",
+  "CROP_CYCLE_UPDATE": "제안",
+  "CROP_CYCLE_VIEW": "스펙 권한",
+  "DATA_SOURCE_MANAGE": "제안",
+  "DATA_SOURCE_VIEW": "제안",
+  "DISASTER_CREATE": "와이어프레임·스펙",
+  "DISASTER_VIEW": "와이어프레임·스펙",
+  "EQUIPMENT_CREATE": "제안",
+  "EQUIPMENT_MANAGE": "제안",
+  "EQUIPMENT_VIEW": "와이어프레임·스펙",
+  "FIELD_CREATE": "제안",
+  "FIELD_LEASE_MANAGE": "제안",
+  "FIELD_UPDATE": "제안",
+  "FIELD_VIEW": "스펙 권한",
+  "GROWTH_CREATE": "와이어프레임·스펙",
+  "GROWTH_VIEW": "와이어프레임·스펙",
+  "HARVEST_CREATE": "와이어프레임·스펙",
+  "HARVEST_VIEW": "와이어프레임·스펙",
+  "LABOR_CREATE": "제안",
+  "LABOR_MANAGE": "와이어프레임·스펙",
+  "LABOR_VIEW": "제안",
+  "MARKET_RISK_CREATE": "스펙 권한",
+  "MARKET_RISK_VIEW": "스펙 권한",
+  "MATERIAL_CREATE": "와이어프레임·스펙",
+  "MATERIAL_MANAGE": "와이어프레임·스펙",
+  "MATERIAL_VIEW": "제안",
+  "PEST_DISEASE_APPROVE": "명시(매핑표)",
+  "PEST_DISEASE_CREATE": "와이어프레임·스펙",
+  "PEST_DISEASE_VIEW": "와이어프레임·스펙",
+  "PROFIT_VIEW": "와이어프레임·스펙",
+  "QUALITY_APPROVE": "와이어프레임·스펙",
+  "QUALITY_CREATE": "와이어프레임·스펙",
+  "QUALITY_VIEW": "와이어프레임·스펙",
+  "SALES_CANCEL": "명시(매핑표)",
+  "SALES_CONFIRM": "명시(매핑표)",
+  "SALES_CREATE": "와이어프레임·스펙",
+  "SALES_VIEW": "스펙 권한",
+  "SETTLEMENT_CANCEL": "명시(매핑표)",
+  "SETTLEMENT_CONFIRM": "명시(매핑표)",
+  "SETTLEMENT_CREATE": "와이어프레임·스펙",
+  "SETTLEMENT_VIEW": "와이어프레임·스펙",
+  "STORAGE_APPROVE": "명시(매핑표)",
+  "STORAGE_CREATE": "와이어프레임·스펙",
+  "STORAGE_VIEW": "와이어프레임·스펙",
+  "WORK_LOG_CREATE": "스펙 권한",
+  "WORK_LOG_UPDATE": "명시(매핑표)",
+  "WORK_LOG_VIEW": "스펙 권한",
+  "WORK_PLAN_CREATE": "제안",
+  "WORK_PLAN_REASSIGN": "제안",
+  "WORK_PLAN_UPDATE": "스펙 권한",
+  "WORK_PLAN_VIEW": "스펙 권한",
+  "CLOSE_PERIOD_REOPEN_REQUEST": "스펙 권한",
+  "ACCOUNT_PASSWORD_RESET": "신규 v1.9(ADR-0091)",
+  "ACCOUNT_UNLOCK": "신규 v1.9(ADR-0091)",
+  "FIELD_ASSIGN": "신규 v1.9(ADR-0108)",
+  "NAV_MENU_MANAGE": "명시",
+  "OTP_PROVIDER_MANAGE": "신규 v1.11(ADR-0156)"
+ },
+ "note": {
+  "ACCOUNT_CONVERT": "SCR-ACCOUNT-02: FARM_OWNER·ACCOUNT_MANAGER만 접근",
+  "ACCOUNT_CREATE": "가입 흐름(비로그인 포함), 역할 제한 없음(SCR-ACCOUNT-01)",
+  "ACCOUNT_INVITE": "SCR-ACCOUNT-03: 초대 권한자만 접근",
+  "ACCOUNT_MANAGE": "SCR-ACCOUNT-02 정보 저장",
+  "ACCOUNT_VERIFY": "자격 검증 제출·승인, 승인 권한자 한정",
+  "AUTH_ROLE_GRANT": "SCR-AUTHROLE-01: FARM_OWNER 또는 SYS_ADMIN만 접근",
+  "CLOSE_PERIOD_CLOSE": "월 마감은 FARM_MANAGER 가능. 시즌 마감은 FARM_OWNER만(ADR-0102, v1.9)",
+  "CLOSE_PERIOD_REOPEN": "재오픈 승인: 농장주는 요청자 본인 승인 불가. 농장주 단독 계정은 시스템 관리자(SYS_ADMIN) 승인만 가능",
+  "CODE_MASTER_MANAGE": "매핑표 §23(FR-MASTER-07): FARM_OWNER·SYS_ADMIN",
+  "CODE_MASTER_VIEW": "기준정보 조회. 관리 권한자만 편집(SCR-MASTER-01)",
+  "CONSENT_MANAGE": "매핑표 §25 (ADR-0074): 동의 변경은 대표자만",
+  "CONSENT_VIEW": "매핑표 §25 (ADR-0074): 조회는 ACCOUNT_MANAGE 이상",
+  "COST_CREATE": "매핑표 §23은 FR-COST-07(FO 전용) 한정. 코드 전체는 SCR-COST-02 역할(FO·FM)",
+  "COST_VIEW": "비용 조회. FIELD_WORKER는 금액 마스킹 대상(FR-AUTH-04)이라 코드 미부여",
+  "CROP_CYCLE_CREATE": "작형 생성은 관리 권한자",
+  "CROP_CYCLE_UPDATE": "작형 정보 수정·상태 전이",
+  "CROP_CYCLE_VIEW": "작형 조회. FIELD_WORKER는 담당 필지 작형만",
+  "DATA_SOURCE_MANAGE": "외부데이터 소스 등록·검토(SCR-MASTER-04 관리 권한)",
+  "DATA_SOURCE_VIEW": "출처 조회",
+  "DISASTER_CREATE": "SCR-DISASTER-M-01(금액 입력은 관리자만, ADR 확장 v1.2)",
+  "DISASTER_VIEW": "재해 조회",
+  "EQUIPMENT_CREATE": "장비 투입 입력(ADR-0076 코드 필수)",
+  "EQUIPMENT_MANAGE": "예약 코드. FR-EQUIP-04(정비이력)는 ADR-0025로 제외",
+  "EQUIPMENT_VIEW": "SCR-EQUIP-01 조회(AM 조회 보조)",
+  "FIELD_CREATE": "필지 등록은 관리 권한자",
+  "FIELD_LEASE_MANAGE": "임대차 관리",
+  "FIELD_UPDATE": "필지 수정은 관리 권한자",
+  "FIELD_VIEW": "필지 조회. FIELD_WORKER는 담당 필지만(ADR-0041)",
+  "GROWTH_CREATE": "SCR-GROW-M-01 생육조사 입력",
+  "GROWTH_VIEW": "생육 조회. CONSULTANT 조회만(SCR-GROW-02)",
+  "HARVEST_CREATE": "SCR-HARV-M-01 수확 입력(현장)",
+  "HARVEST_VIEW": "SCR-HARV-01 조회",
+  "LABOR_CREATE": "인력 투입 입력(작업일지 내)",
+  "LABOR_MANAGE": "SCR-LABOR-01 표준단가 관리(FR-LABOR-04·06)",
+  "LABOR_VIEW": "인건비 집계 조회(금액 포함)",
+  "MARKET_RISK_CREATE": "SCR-RISK-01: FIELD_WORKER 접근하지 않음",
+  "MARKET_RISK_VIEW": "SCR-RISK-M-01 모바일 알림 상세(원가 요소 제외). FIELD_WORKER는 SCR-RISK-01 접근 불가(ADR-0079)",
+  "MATERIAL_CREATE": "자재 투입 입력. 정정(FR-MATERIAL-07)도 등록 권한자",
+  "MATERIAL_MANAGE": "SCR-MATERIAL-01 기준·재고·안전재고 관리",
+  "MATERIAL_VIEW": "자재 비용 집계 조회",
+  "PEST_DISEASE_APPROVE": "매핑표 §26 (ADR-0056): FARM_OWNER·FARM_MANAGER, CONSULTANT 제외",
+  "PEST_DISEASE_CREATE": "SCR-PEST-M-01 병해충 입력",
+  "PEST_DISEASE_VIEW": "병해충 조회. CONSULTANT 조회만",
+  "PROFIT_VIEW": "손익 조회. FIELD_WORKER는 금액 비노출이라 코드 미부여",
+  "QUALITY_APPROVE": "등급 변경 승인, 요청자 본인 금지(ADR-0056)",
+  "QUALITY_CREATE": "SCR-QUAL-01 검사 등록은 관리 권한자",
+  "QUALITY_VIEW": "품질 조회(판매 참고 SM 포함)",
+  "SALES_CANCEL": "매핑표 §25 (ADR-0054): 확정 판매 취소는 대표자",
+  "SALES_CONFIRM": "매핑표 §25 (ADR-0054): FARM_OWNER·SALES_MANAGER",
+  "SALES_CREATE": "SCR-SALE-01 판매 등록",
+  "SALES_VIEW": "SCR-SALE-02/03 조회. FIELD_WORKER 접근 불가",
+  "SETTLEMENT_CANCEL": "매핑표 §25 (ADR-0054): 확정 정산 취소는 대표자",
+  "SETTLEMENT_CONFIRM": "매핑표 §25 (ADR-0054 2차, FR-SETTLE-01): FO·SM·AM",
+  "SETTLEMENT_CREATE": "SCR-SETTLE-02 입금 기록(ADR-0014 분리)",
+  "SETTLEMENT_VIEW": "SCR-SETTLE-01/02 조회. FIELD_WORKER 접근 불가",
+  "STORAGE_APPROVE": "매핑표 §26 (ADR-0056): FARM_OWNER·FARM_MANAGER. FIELD_WORKER 접근 불허(ADR-0079)",
+  "STORAGE_CREATE": "저장 로트 입고·손실 입력(SCR-STORE-01)",
+  "STORAGE_VIEW": "저장 조회",
+  "WORK_LOG_CREATE": "작업일지 입력(모바일 포함)",
+  "WORK_LOG_UPDATE": "매핑표 §24: FR-WORK-06 FO·FM, FR-WORK-07 FW(본인 작성분, 마감 전만)",
+  "WORK_LOG_VIEW": "작업일지 조회. FIELD_WORKER는 담당 필지",
+  "WORK_PLAN_CREATE": "계획 등록은 관리 권한자",
+  "WORK_PLAN_REASSIGN": "담당 재할당(ADR-0051, work_plan 전용)",
+  "WORK_PLAN_UPDATE": "SCR-PLAN-02 저장·재할당 권한자",
+  "WORK_PLAN_VIEW": "계획 조회. FIELD_WORKER는 본인 담당분",
+  "CLOSE_PERIOD_REOPEN_REQUEST": "신규 코드 v1.8(2026-10-05 결정): 재오픈 요청 작성. SCR-CLOSE-02 스펙",
+  "ACCOUNT_PASSWORD_RESET": "구성원 임시 비밀번호 발급(같은 농가)",
+  "ACCOUNT_UNLOCK": "잠금 해제 전용",
+  "FIELD_ASSIGN": "필지 배정 지정·종료",
+  "NAV_MENU_MANAGE": "ADR-0144: 메뉴는 전사 영향(전체 사용자 Sidebar 구성)이라 FARM_OWNER·SYS_ADMIN만 관리. FR-MENU-01, Permission매핑표 v1.11.",
+  "OTP_PROVIDER_MANAGE": "FR-AUTH-27: OTP 발송 사업자·개인정보 처리 위탁 고지 관리(SCR-MASTER-05). 전사 가입 흐름에 영향이라 SYS_ADMIN만 부여"
+ }
+}

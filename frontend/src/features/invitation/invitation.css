@@ -1,0 +1,233 @@
+/* SCR-ACCOUNT-03/04 (PC list + detail panel pattern ADR-0115; SCR-ACCOUNT-04 accept = centered card, 44px targets).
+   Tokens only (docs/design/ui/design-tokens.css). text-muted is below AA on the app background: secondary text uses neutral-700. */
+.inv-page {
+  display: grid;
+  gap: var(--space-4);
+}
+.inv-lead,
+.inv-hint {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.inv-status {
+  padding: var(--space-3);
+  border: 1px solid var(--color-success-border);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-strong);
+}
+.inv-split {
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(320px, 38fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.inv-split:has(> .inv-list:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.inv-list {
+  min-width: 0;
+}
+.inv-list__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.inv-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.inv-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.inv-filter .form-field {
+  min-width: 180px;
+}
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-table-size);
+}
+.inv-table th,
+.inv-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+.inv-table th {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+.inv-table tr.is-selected td {
+  background: var(--color-primary-subtle);
+}
+.inv-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-info);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.inv-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-100);
+  color: var(--color-text-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+.inv-badge--pending {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.inv-panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.inv-panel h2 {
+  font-size: var(--font-section-title-size);
+}
+.inv-panel h2:focus {
+  outline: none;
+}
+.inv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.inv-actions--end {
+  justify-content: flex-end;
+}
+.inv-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.inv-dl dt {
+  color: var(--color-neutral-700);
+}
+.inv-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.inv-form {
+  display: grid;
+  gap: var(--space-3);
+}
+.inv-form select.form-control,
+.inv-inline select.form-control {
+  width: 100%;
+}
+.inv-inline {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.inv-form textarea.form-control,
+.inv-inline textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  resize: vertical;
+}
+
+/* SCR-ACCOUNT-04 accept: a centered card without header (ADR-0062), same on PC and phone. */
+.inv-respond {
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-surface-sunken);
+}
+.inv-card {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.inv-card h1 {
+  font-size: var(--font-section-title-size);
+}
+.inv-card .btn {
+  min-height: 44px;
+}
+.inv-card .inv-actions .btn {
+  flex: 1 1 140px;
+}
+
+@media (max-width: 1023px) {
+  .inv-split,
+  .inv-split:has(> .inv-list:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Narrow screens: rows become cards (no horizontal scrolling table); touch targets are 44px. */
+@media (max-width: 767px) {
+  .inv-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .inv-table,
+  .inv-table tbody,
+  .inv-table tr,
+  .inv-table td {
+    display: block;
+  }
+  .inv-table tr {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+  .inv-table td {
+    border: 0;
+    padding: var(--space-1) var(--space-2);
+    text-align: left;
+  }
+  .inv-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--color-neutral-700);
+  }
+  .inv-link,
+  .inv-actions .btn,
+  .inv-filter .btn {
+    min-height: 44px;
+  }
+  .inv-dl {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_doc": "Endpoint catalog of the NFR performance measurement (WO-504). {farm}, {cycle}, {heavy}, {crop} are filled from the seed manifest. Role access is decided by a real pre-flight (HTTP 200 for the role), not assumed. Rationale per entry is in endpoints.md.",
+  "read": [
+    {"id": "R01", "screen": "SCR-CYCLE-01", "path": "/crop-cycles?farm_business_id={farm}&limit=500"},
+    {"id": "R02", "screen": "SCR-CYCLE-02", "path": "/crop-cycles/{cycle}?farm_business_id={farm}"},
+    {"id": "R03", "screen": "SCR-FIELD-01", "path": "/fields?farm_business_id={farm}&limit=500"},
+    {"id": "R04", "screen": "SCR-WORK-01 (farm wide, no cycle filter)", "path": "/work-logs?farm_business_id={farm}"},
+    {"id": "R05", "screen": "SCR-WORK-01 / SCR-MATERIAL-02 / SCR-EQUIP", "path": "/work-logs?farm_business_id={farm}&crop_cycle_id={cycle}"},
+    {"id": "R06", "screen": "SCR-PLAN-01", "path": "/work-plans?farm_business_id={farm}&limit=500"},
+    {"id": "R07", "screen": "SCR-HOME (overdue card)", "path": "/work-plans/overdue?farm_business_id={farm}"},
+    {"id": "R08", "screen": "SCR-PLAN-01 (KPI)", "path": "/work-plans/kpi?farm_business_id={farm}&crop_cycle_id={cycle}"},
+    {"id": "R09", "screen": "SCR-COST-01 (heavy cycle, max page)", "path": "/cost-logs?farm_business_id={farm}&crop_cycle_id={heavy}&limit=500"},
+    {"id": "R10", "screen": "SCR-COST-01 (summary)", "path": "/cost-logs/summary?farm_business_id={farm}&crop_cycle_id={heavy}"},
+    {"id": "R11", "screen": "SCR-HARVEST-01", "path": "/harvest-logs?farm_business_id={farm}"},
+    {"id": "R12", "screen": "SCR-SALE-01 (heavy cycle, max page)", "path": "/sales-logs?farm_business_id={farm}&crop_cycle_id={heavy}&limit=500"},
+    {"id": "R13", "screen": "SCR-SALE-01 (channel summary)", "path": "/sales-logs/channel-summary?farm_business_id={farm}&crop_cycle_id={heavy}"},
+    {"id": "R14", "screen": "SCR-SETTLE-01", "path": "/farm-businesses/{farm}/settlements?limit=500"},
+    {"id": "R15", "screen": "SCR-HOME (approval card)", "path": "/approvals/pending?farm_business_id={farm}"},
+    {"id": "R16", "screen": "SCR-NOTIF-01", "path": "/me/notifications?limit=100"},
+    {"id": "R17", "screen": "SCR-MATERIAL-01", "path": "/materials/stock?farm_business_id={farm}"},
+    {"id": "R18", "screen": "SCR-LABOR-01", "path": "/labor/cost-summary?farm_business_id={farm}&crop_cycle_id={cycle}"},
+    {"id": "R19", "screen": "SCR-GROW-01 (Extended)", "path": "/growth-observations?farm_business_id={farm}&limit=500"},
+    {"id": "R20", "screen": "SCR-PEST-01 (Extended)", "path": "/pest-logs?farm_business_id={farm}&limit=500"},
+    {"id": "R21", "screen": "SCR-DISASTER-01 (Extended)", "path": "/disaster-logs?farm_business_id={farm}&limit=500"},
+    {"id": "R22", "screen": "SCR-QUAL-01 (Extended)", "path": "/quality-tests?farm_business_id={farm}&limit=500"},
+    {"id": "R23", "screen": "SCR-STORE-01 (Extended)", "path": "/storage-lots?farm_business_id={farm}&limit=500"},
+    {"id": "R24", "screen": "SCR-RISK-01 (Extended)", "path": "/market-risks?farm_business_id={farm}&limit=500"},
+    {"id": "R25", "screen": "SCR-PROFIT-01 (unit cost)", "path": "/crop-cycles/{cycle}/unit-cost?farm_business_id={farm}"},
+    {"id": "R26", "screen": "SCR-HOME (worker dashboard)", "path": "/dashboard/worker?farm_business_id={farm}&period=2026"},
+    {"id": "R27", "screen": "SCR-ACCOUNT-02 (members)", "path": "/farm-businesses/{farm}/members"}
+  ],
+  "code": [
+    {"id": "C01", "screen": "all forms (code lists)", "path": "/code-details"},
+    {"id": "C02", "screen": "master screens", "path": "/code-categories"},
+    {"id": "C03", "screen": "SCR-MASTER-01", "path": "/crops"},
+    {"id": "C04", "screen": "SCR-MASTER-02", "path": "/crops/{crop}/varieties"},
+    {"id": "C05", "screen": "SCR-WORK forms", "path": "/work-codes"},
+    {"id": "C06", "screen": "shell sidebar", "path": "/nav-menu-items"}
+  ],
+  "dashboard": [
+    {"id": "D01", "screen": "SCR-PROFIT-02 (farm scope)", "path": "/dashboard/metrics?farm_business_id={farm}&scope=farm_business&period=2026"},
+    {"id": "D02", "screen": "SCR-PROFIT-02 (crop scope)", "path": "/dashboard/metrics?farm_business_id={farm}&scope=crop&period=2026&basis=CASH"},
+    {"id": "D03", "screen": "SCR-PROFIT-02 (field scope)", "path": "/dashboard/metrics?farm_business_id={farm}&scope=field&period=2026&basis=MANAGEMENT"}
+  ],
+  "profit": [
+    {"id": "P01", "screen": "SCR-PROFIT-01", "path": "/crop-cycles/{each of the 200 cycles}/profit-summary?farm_business_id={farm}"}
+  ],
+  "write": [
+    {"id": "W01", "op": "POST /work-logs", "idem": false},
+    {"id": "W02", "op": "PATCH /work-logs/{id}", "idem": false},
+    {"id": "W03", "op": "POST /cost-logs", "idem": true},
+    {"id": "W04", "op": "PATCH /cost-logs/{id}", "idem": true},
+    {"id": "W05", "op": "POST /sales-logs", "idem": true},
+    {"id": "W06", "op": "PATCH /sales-logs/{id}", "idem": true},
+    {"id": "W07", "op": "POST /harvest-logs", "idem": true}
+  ]
+}

@@ -1,0 +1,93 @@
+/*
+ * 영농경영플랫폼 App Shell Layout v1.0 (ADR-0132)
+ * tokens.css, reset.css, typography.css, responsive.css 다음에 로드한다.
+ *
+ * ADR-0115("PC 표준 셸")가 _TemplatePC_v2/_TemplatePC_v3/_TemplateTabbedSplit_v1에
+ * 인라인 스타일로 흩어 둔 "App Bar + 좌측 Nav + Main" 구조를 클래스로 공식화하고
+ * Breakpoint를 건 것이다. 기존 수동 토글(navWidth/toggleNav, ADR-0115)은 그대로
+ * 재사용하며 이 파일이 새로 만들지 않는다 — Tablet에서 그 토글의 기본값과 동작만
+ * 바꾼다.
+ *
+ * Breakpoint(responsive.css와 동일한 리터럴 px):
+ *   Mobile 0~767 / Tablet 768~1023 / Desktop 1024~1439 / Wide ≥1440(선택)
+ */
+
+.app-shell {
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.app-sidebar {
+  flex: 0 0 240px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border-default);
+  padding: var(--space-4) 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  transition: flex-basis 0.15s ease;
+}
+
+/* 기존 ADR-0115 토글의 "접힘" 상태 — 64px 아이콘 레일 */
+.app-sidebar.is-collapsed {
+  flex-basis: 64px;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+/* ================= Desktop(1024~1439px) ================= */
+@media (min-width: 1024px) {
+  /* 기본값: Sidebar 펼침(240px). 수동 토글로 .is-collapsed를 눌러 64px 레일로
+     줄일 수 있다 — 이 동작은 ADR-0115의 기존 토글 버튼이 그대로 담당한다. */
+  .app-sidebar {
+    position: relative;
+  }
+}
+
+/* ================= Tablet(768~1023px) ================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 기본값이 "접힘"이다 — Desktop과 반대로, Tablet은 콘텐츠 폭을 우선한다. */
+  .app-sidebar {
+    flex-basis: 64px;
+  }
+  /* 같은 토글 버튼을 누르면 .is-expanded가 Main을 밀어내지 않는 오버레이
+     Drawer로 전환된다(ADR-0132 결정2) — Main의 flex-basis는 건드리지 않는다. */
+  .app-sidebar.is-expanded {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    flex-basis: 240px;
+    z-index: var(--z-drawer);
+    box-shadow: var(--shadow-md);
+  }
+  .app-main {
+    padding: var(--space-4) var(--space-5);
+  }
+}
+
+/* ================= Mobile(0~767px) ================= */
+@media (max-width: 767px) {
+  /* 내비게이션은 이미 있는 Bottom Nav(ADR-0131)가 전담한다. PC 전용 화면이
+     실수로 이 폭까지 내려왔을 때의 방어 규칙이며, 모바일 전용 화면
+     (_TemplateMobile_v2)은 이 클래스를 처음부터 쓰지 않는다. */
+  .app-shell {
+    flex-direction: column;
+  }
+  .app-sidebar {
+    display: none;
+  }
+  .app-main {
+    padding: var(--space-3) var(--space-4);
+  }
+}

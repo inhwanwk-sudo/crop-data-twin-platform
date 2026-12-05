@@ -1,0 +1,21 @@
+{
+  "tc": "TC-NFR-14-01(OPS)",
+  "environment": "dev PC single host, PostgreSQL 15 client tools, schema-limited dump",
+  "steps_seconds": {
+    "seed_seconds": 5.94,
+    "db_backup_seconds": 0.88,
+    "upload_archive_seconds": 0.0,
+    "db_restore_seconds": 1.21,
+    "upload_restore_seconds": 0.02,
+    "verify_and_resume_seconds": 1.15,
+    "recovery_seconds_total": 2.39,
+    "data_loss_window_seconds_in_this_run": 3.81
+  },
+  "dump_bytes": 372121,
+  "archive_bytes": 966,
+  "tables": 79,
+  "rows": 587,
+  "files": 3,
+  "newest_audit_at_restore": "2026-12-04 17:27:02.890235+09:00",
+  "rto_limit_seconds": 28800
+}

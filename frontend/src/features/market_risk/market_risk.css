@@ -1,0 +1,382 @@
+/* SCR-RISK-01 (PC), SCR-RISK-M-01 (mobile) and the shared source badge / reason dialog (WO-427). Tokens only. Status is TEXT, never colour alone (icon + colour are second cues). Mobile: one column, targets >= 44px, text >= 16px. */
+.rk-page,
+.rk-mobile,
+.rk-section {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.rk-page {
+  gap: var(--space-4);
+}
+.rk-lead,
+.rk-hint,
+.rk-note {
+  margin: 0;
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.rk-status {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-success-border);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-strong);
+}
+.rk-empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.rk-notice {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning-border);
+  background: var(--color-warning-bg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-strong);
+}
+.rk-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.rk-filter select.form-control {
+  min-width: 180px;
+}
+.rk-kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.rk-kpi__card {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 170px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.rk-kpi__label {
+  color: var(--color-neutral-700);
+  font-size: 12px;
+}
+.rk-kpi__value {
+  color: var(--color-text-strong);
+  font-size: 18px;
+  font-weight: 700;
+}
+/* List (left) and detail panel (right) scroll independently on PC (ADR-0115); stacked on narrow screens. */
+.rk-split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.rk-split:has(> .rk-list:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.rk-list,
+.rk-detail {
+  max-height: calc(100vh - 300px);
+  min-height: 160px;
+  overflow: auto;
+}
+.rk-detail {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.rk-detail h2,
+.rk-card h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+.rk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+.rk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-table-size);
+}
+.rk-table th,
+.rk-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-default);
+  text-align: left;
+  vertical-align: top;
+}
+.rk-table th {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  white-space: nowrap;
+}
+.rk-table .is-selected {
+  background: var(--color-primary-subtle);
+}
+.rk-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.rk-dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.rk-dl dt {
+  color: var(--color-neutral-700);
+}
+.rk-dl dd {
+  margin: 0;
+  color: var(--color-text-strong);
+  overflow-wrap: anywhere;
+}
+.rk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.rk-form {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.rk-form h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+.rk-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.rk-gap {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-weight: 600;
+}
+.rk-level {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rk-level--high {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.rk-level--medium {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-bg);
+  color: #7c3a05;
+}
+.rk-level--low {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.rk-warn {
+  margin: 0;
+  color: var(--color-danger);
+  font-weight: 600;
+}
+/* source badge: text first, icon (pseudo element, not part of the text) and colour second */
+.src-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.src-badge::before {
+  content: attr(data-icon);
+  font-weight: 700;
+}
+.src-badge--approved {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+  color: #0b514b;
+}
+.src-badge--restricted_use {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-bg);
+  color: #7c3a05;
+}
+.src-badge--pending_review {
+  border-color: var(--color-info-border);
+  background: var(--color-info-bg);
+  color: #1e40af;
+}
+.src-badge--prohibited {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.rk-src-note {
+  margin: 0;
+  font-size: 13px;
+}
+.rk-src-note--warn {
+  color: #7c3a05;
+}
+.rk-src-note--info {
+  color: #1e40af;
+}
+/* reason dialog */
+.rk-dialog {
+  width: min(560px, 92vw);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  color: var(--color-text-default);
+}
+.rk-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.rk-dialog__form {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+.rk-dialog__form h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+.rk-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.rk-changes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-table-size);
+}
+.rk-changes th,
+.rk-changes td {
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-default);
+  text-align: left;
+}
+.rk-changes thead th {
+  background: var(--color-surface-sunken);
+}
+.rk-textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+}
+/* narrow screens: the split stacks, the table turns into cards */
+@media (max-width: 899px) {
+  .rk-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rk-list,
+  .rk-detail {
+    max-height: none;
+  }
+  .rk-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .rk-table tr {
+    display: block;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+  .rk-table td {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: space-between;
+    border: 0;
+    padding: var(--space-1) var(--space-3);
+  }
+  .rk-table td::before {
+    content: attr(data-label);
+    color: var(--color-neutral-700);
+    flex: none;
+  }
+}
+@media (max-width: 767px) {
+  .rk-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    margin: auto 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .rk-dialog__actions .btn,
+  .rk-form__actions .btn {
+    min-height: 44px;
+    flex: 1;
+  }
+}
+/* SCR-RISK-M-01: one column cards, text >= 16px */
+.rk-mobile {
+  font-size: 16px;
+}
+.rk-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.rk-m-notice {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-info-border);
+  background: var(--color-info-bg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-strong);
+  font-weight: 600;
+}
+.rk-mobile .rk-dl {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+.rk-mobile .rk-dl dd {
+  margin-bottom: var(--space-2);
+  font-size: 17px;
+}

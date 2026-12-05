@@ -1,0 +1,21 @@
+# Direct dependencies (WO-000). Versions pinned; transitive pins in requirements.lock.
+# alembic and psycopg3 are intentionally not used (PD-04). pywebpush is added before WO-211.
+fastapi==0.139.2
+uvicorn==0.51.0
+SQLAlchemy==2.0.51
+psycopg2-binary==2.9.12
+pydantic==2.13.4
+httpx==0.28.1
+argon2-cffi==25.1.0
+PyJWT==2.15.1
+APScheduler==3.11.3
+python-multipart==0.0.32
+pillow==13.0.0
+pillow_heif==1.9.0
+pytest==9.1.1
+freezegun==1.5.5
+ruff==0.17.5
+mypy==2.4.1
+python-docx==1.2.0
+PyYAML==6.0.3
+pywebpush==2.5.0

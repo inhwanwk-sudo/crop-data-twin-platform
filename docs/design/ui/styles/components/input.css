@@ -1,0 +1,225 @@
+/*
+ * 영농경영플랫폼 Form Component System v1.1 — Input 계열 (ADR-0125, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css, utilities.css 다음에 로드한다.
+ *
+ * 대상: TextInput(CMP-INP-001) · NumberInput(003) · MoneyInput/CurrencyInput(005) ·
+ *       QuantityInput/UnitNumberInput(004) · PercentInput(006) · AreaInput(007) ·
+ *       Textarea(002) · Password(010) · OTP(011) · ReadOnlyComputed(012)
+ * 공통 상태 8종: Default/Focused/Filled/Error/Disabled/Readonly/Locked/Loading
+ * (component_catalog.md §0.5)
+ *
+ * Artifact 와이어프레임 템플릿(2개, _TemplatePC_v2/_TemplateMobile_v2)은 각 필드를 정적
+ * <div> 목업으로 렌더링하는 기존 구조라 실제 <input>이 아니면 :focus-visible/:placeholder-shown이
+ * 걸리지 않는다 — 이 파일의 규칙은 지금부터 유효한 명세이고, 실제로 보이는 시점은 구현 단계
+ * (Vue BaseInput이 진짜 <input>을 렌더링할 때)부터다(ADR-0125 결정2, ADR-0123 결정6과 같은 한계).
+ *
+ * ADR-0134: Error/Locked/Disabled 색 override는 select.css의 `.form-select`/`.form-date`와
+ * 정확히 같은 3줄이라 components/form.css로 옮겨 한 번만 선언한다(중복 제거) — 이 파일에는
+ * `.form-control` 전용 나머지 상태(Focused/Filled/Readonly/Loading)만 남았다. Breakpoint는
+ * ADR-0132의 767px 경계로 통일했다(기존 480px는 그 전 ADR보다 먼저 쓰인 값).
+ */
+
+/* ---------- 필드 래퍼 ---------- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* ---------- Label + 필수 표시(원칙3: Label 옆에 표시) ---------- */
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-family-base);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  color: var(--color-text-muted);
+}
+.form-required {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+.form-required::after {
+  content: '*';
+}
+/* 스크린리더용 — 시각적 숨김 선언은 utilities.css의 .sr-only가 담당(그룹 셀렉터로 공유) */
+
+/* ---------- 입력 Box 공통 ---------- */
+.form-control {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-family-base);
+  font-size: var(--font-body-size);
+  color: var(--color-text-strong);
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  height: var(--height-md);
+  transition: border-color .1s ease, background-color .1s ease;
+}
+.form-control::placeholder {
+  color: var(--color-placeholder-text);
+  opacity: 1;
+}
+
+/* FOCUSED(실제 CSS, reset.css 전역 :focus-visible과 함께 적용) */
+.form-control:focus-visible {
+  outline: 2px solid var(--color-primary-border);
+  outline-offset: 1px;
+  border-color: var(--color-primary-border);
+  background: var(--color-surface);
+}
+
+/* FILLED(원칙5 참고 — 값이 있을 때 placeholder가 사라지는 네이티브 동작을 이용) */
+.form-control:not(:placeholder-shown) {
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+}
+
+/* ERROR — 색 override는 components/form.css의 공유 규칙 참고. 여기선 focus 변형만 */
+.form-control.is-error:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+/* LOCKED — 색 override는 components/form.css 공유 규칙. 여기선 커서만 */
+.form-control.is-locked {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* DISABLED — 색 override는 components/form.css 공유 규칙. 여기선 나머지만 */
+.form-control:disabled,
+.form-control.is-disabled {
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+  opacity: .8;
+}
+
+/* READONLY — 서버 계산값(CMP-INP-012), 아이콘·주황 없이 중립 회색만 */
+.form-control[readonly],
+.form-control.is-readonly {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: var(--color-disabled-border);
+}
+
+/* LOADING — 명세만(비동기 미연결, ADR-0125 결정2) */
+.form-control.is-loading {
+  opacity: .7;
+  cursor: wait;
+}
+.form-control.is-loading::after {
+  content: '↻';
+}
+
+/* ---------- Error 메시지(원칙4: 입력필드 바로 아래) ---------- */
+.form-error-msg {
+  font-family: var(--font-family-base);
+  font-size: var(--font-error-size);
+  font-weight: var(--font-error-weight);
+  line-height: var(--font-error-line);
+  color: var(--color-danger);
+}
+
+/* ---------- Locked / Disabled 사유 캡션(0.3: 모바일에서도 항상 보임) ---------- */
+.form-lock-msg {
+  font-family: var(--font-family-base);
+  font-size: var(--font-helper-size);
+  color: var(--color-text-muted);
+}
+.form-lock-msg::before {
+  content: '🔒 ';
+}
+.form-disabled-msg {
+  font-family: var(--font-family-base);
+  font-size: var(--font-helper-size);
+  color: var(--color-warning);
+}
+
+/* ---------- Helper(규칙·API 필드명 등) ---------- */
+.form-helper {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-helper-size);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 조회 모드(ViewField, CMP-DIS-004) — 원칙1·2: Input Box 아님 ---------- */
+.form-view-value {
+  font-family: var(--font-family-base);
+  font-size: var(--font-body-size);
+  color: var(--color-text-strong);
+  padding: 9px 0;
+}
+
+/* ---------- 단위(원칙5: Input 안 또는 우측 Unit 영역으로 통일) ---------- */
+.form-unit-group {
+  display: flex;
+  align-items: center;
+}
+.form-unit-group .form-control {
+  flex: 1 1 auto;
+}
+.form-unit-prefix,
+.form-unit-suffix {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-helper-size);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.form-unit-prefix { padding-right: 4px; }
+.form-unit-suffix { padding-left: 4px; }
+
+/* ---------- MoneyInput(원칙6: 천 단위 구분) ----------
+   실제 콤마 포맷은 구현 단계 로직(toLocaleString 등)이 담당 — 여기서는 모노스페이스로
+   숫자 자릿수가 흔들리지 않게만 고정한다. */
+.form-control.form-money {
+  font-family: var(--font-family-mono);
+  text-align: right;
+}
+
+/* ---------- Textarea(CMP-INP-002) ---------- */
+.form-control.form-textarea {
+  height: auto;
+  min-height: 88px;
+  line-height: var(--font-body-line);
+  resize: vertical;
+}
+
+/* ---------- Password(CMP-INP-010) / OTP(CMP-INP-011) ---------- */
+.form-password-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.form-otp-group {
+  display: flex;
+  gap: 6px;
+}
+.form-otp-box {
+  width: 44px;
+  height: var(--height-lg);
+  text-align: center;
+  font-family: var(--font-family-mono);
+  font-size: 18px;
+}
+
+/* ---------- Mobile+Tablet(0~1023px): 큰 터치 영역(원칙10, ADR-0136으로 Tablet까지 확장) ----------
+   Tablet을 "항상 터치"로 단정할 수 없지만, 터치 Tablet에 44px 미만 버튼을 두는 실패가
+   비터치 Tablet에 44px 버튼을 두는 실패보다 훨씬 크다(비대칭) — 그래서 확장한다.
+   16px font-size(iOS 자동 확대 방지)도 iPadOS Safari에 동일 적용되어 함께 확장한다. */
+@media (max-width: 1023px) {
+  .form-control {
+    height: var(--touch-target-mobile);
+    font-size: 16px;
+  }
+  .form-control.form-textarea {
+    height: auto;
+    min-height: 96px;
+  }
+  .form-otp-box {
+    height: var(--touch-target-mobile);
+  }
+}

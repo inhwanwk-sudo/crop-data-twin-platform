@@ -1,0 +1,174 @@
+/*
+ * 영농경영플랫폼 Workflow Pattern v1.1 (ADR-0130, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css, components/badge.css 다음에 로드한다.
+ *
+ * WorkflowStepper(CMP-CPX-007) · 전이 Action 버튼(.btn-transition) · AuditTimeline(CMP-CPX-008)
+ *
+ * ADR-0133이 Workflow(자기 레코드를 다음 단계로, SCR-SALE-02/SETTLE-01)와 Approval
+ * (남의 요청을 심사, SCR-QUAL-02/STORE-03/CLOSE-02)을 서로 다른 Pattern으로 분류했다 —
+ * 원래 하나였던 workflow.css(ADR-0130)를 그 분류에 맞춰 이 파일과 patterns/approval.css로
+ * 나눴다. AuditTimeline은 5개 화면 전부가 쓰는 공유 Domain Component라 이 파일이
+ * 대표로 갖고 있다 — patterns/approval.css는 이 파일을 함께 로드해 재사용한다(중복 없음).
+ */
+
+/* ================= WorkflowStepper(CMP-CPX-007) ================= */
+.wf-stepper {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.wf-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 0;
+  position: relative;
+}
+.wf-step__circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 1;
+}
+.wf-step.is-done .wf-step__circle {
+  background: var(--color-success);
+  color: var(--color-primary-contrast);
+}
+.wf-step.is-current .wf-step__circle {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
+}
+.wf-step.is-upcoming .wf-step__circle {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-strong);
+}
+.wf-step__label {
+  font-family: var(--font-family-base);
+  font-size: var(--font-helper-size);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.wf-step.is-current .wf-step__label {
+  color: var(--color-text-strong);
+  font-weight: 600;
+}
+/* 연결선 — 각 단계 원의 중심 높이를 가로지르는 선 */
+.wf-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-border-strong);
+  z-index: 0;
+}
+.wf-step.is-done:not(:last-child)::after {
+  background: var(--color-success);
+}
+
+/* ================= 전이 Action(원칙: 일반 수정 Button과 분리) ================= */
+.wf-transition {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: var(--color-primary-subtle);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-md);
+  padding: 10px var(--space-4);
+  margin-top: var(--space-3);
+}
+.wf-transition__label {
+  font-family: var(--font-family-base);
+  font-size: var(--font-label-size);
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+.btn-transition {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-transition__icon {
+  font-size: 11px;
+}
+
+/* ================= AuditTimeline(CMP-CPX-008) — Workflow·Approval 5개 화면 공유 ================= */
+.audit-timeline {
+  display: flex;
+  flex-direction: column;
+}
+.audit-item {
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  position: relative;
+}
+.audit-item__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.audit-item__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex: 0 0 auto;
+  margin-top: 4px;
+}
+.audit-item__line {
+  flex: 1 1 auto;
+  width: 2px;
+  background: var(--color-border-default);
+  margin-top: 2px;
+}
+.audit-item:last-child .audit-item__line {
+  display: none;
+}
+.audit-item__body {
+  flex: 1 1 auto;
+}
+.audit-item__meta {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-caption-size);
+  color: var(--color-text-muted);
+}
+.audit-item__action {
+  font-family: var(--font-family-base);
+  font-size: var(--font-body-size);
+  color: var(--color-text-strong);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.audit-item__reason {
+  font-family: var(--font-family-base);
+  font-size: var(--font-helper-size);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 767px) {
+  .wf-stepper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .wf-step {
+    flex-direction: row;
+    width: 100%;
+  }
+  .wf-step:not(:last-child)::after {
+    display: none;
+  }
+}

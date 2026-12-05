@@ -1,0 +1,95 @@
+/*
+ * 영농경영플랫폼 Button Component System v1.1 (ADR-0123, 리팩터링 ADR-0134)
+ * tokens.css, reset.css 다음에 로드한다.
+ *
+ * 축: Weight(filled/outline) x Intent(neutral/danger) x Size(sm/md/lg/xl)
+ * CMP-BTN-001 Button, CMP-BTN-002 IconButton (docs/design/ui/component_catalog.md §8)
+ *
+ * Artifact 와이어프레임 템플릿(4개)에는 이 파일을 그대로 import할 수 없어(자체완결 HTML),
+ * 같은 클래스명·값을 각 템플릿의 <style> 블록에 리터럴 색상으로 복제해 두었다 — 진짜
+ * 공유는 구현 단계(Vue 컴포넌트화)에서야 가능하다(ADR-0123 결정6).
+ *
+ * ADR-0134: `xl`(48px)은 원래 mobile-entry.css에 따로 있었다 — Size 축은 하나인데
+ * 정의가 두 파일로 나뉘어 있던 중복이라 여기로 합쳤다. hover 색(#991616)은 토큰이 없어
+ * 리터럴로 박혀 있던 것을 tokens.css의 `--color-danger-hover`로 승격했다.
+ *
+ * ADR-0135: input/select/table은 이미 Mobile(≤767px)에서 44px 터치 플로어로 올라가는데
+ * `.btn-sm`(28px)/`.btn-md`(36px)에는 그 플로어가 없었다 — Live 모바일 템플릿
+ * (`_TemplateMobile_v2`)을 전수 확인한 결과 지금은 `.btn-xl`만 쓰고 있어 실제 화면에
+ * 영향은 없지만, 이후 누군가 모바일에서 sm/md를 쓰면 바로 터치 타깃 미달이 된다 —
+ * 그 전에 막아 둔다(Tablet 768~1023px는 터치 기기로 단정할 수 없어 포함하지 않았다,
+ * 사람 판단 과제로 남김).
+ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-family-base);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background-color .1s ease, border-color .1s ease;
+}
+
+/* ---------- Size ---------- */
+.btn-sm { height: var(--height-sm); padding: 0 11px; font-size: var(--font-helper-size); font-weight: 600; }
+.btn-md { height: var(--height-md); padding: 0 var(--space-4); font-size: var(--font-label-size); font-weight: 600; }
+.btn-lg { height: var(--height-lg); padding: 0 var(--space-5); font-size: 16px; font-weight: 700; border-radius: var(--radius-md); }
+.btn-xl { height: var(--height-xl); padding: 0 var(--space-5); font-size: 16px; font-weight: 700; border-radius: var(--radius-md); }
+
+/* ---------- Weight x Intent ---------- */
+.btn-filled { background: var(--color-primary); color: var(--color-primary-contrast); border: none; }
+.btn-filled:hover { background: var(--color-primary-hover); }
+.btn-filled:active { background: var(--color-primary-active); }
+
+.btn-outline { background: var(--color-surface); color: var(--color-text-strong); border: 1px solid var(--color-border-default); }
+.btn-outline:hover { background: var(--color-surface-sunken); }
+.btn-outline:active { background: var(--color-neutral-100); }
+
+.btn-filled.btn-danger { background: var(--color-danger); color: var(--color-danger-contrast); border: none; }
+.btn-filled.btn-danger:hover { background: var(--color-danger-hover); }
+.btn-filled.btn-danger:active { background: var(--color-danger-active); }
+
+.btn-outline.btn-danger { background: var(--color-surface); color: var(--color-danger); border: 1px solid var(--color-danger-border); }
+.btn-outline.btn-danger:hover { background: var(--color-danger-bg); }
+
+/* ---------- Disabled (의도적으로 WCAG 1.4.3 disabled 예외 적용) ---------- */
+.btn[disabled], .btn.btn-disabled {
+  background: var(--color-disabled-bg) !important;
+  color: var(--color-disabled-text) !important;
+  border-color: var(--color-disabled-border) !important;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- Loading (명세만 정의, 실제 비동기 연결은 구현 단계) ---------- */
+.btn-loading { opacity: .7; cursor: wait; pointer-events: none; }
+.btn-loading::before { content: '↻'; margin-right: var(--space-1); }
+
+/* ---------- Icon-only (CMP-BTN-002) ---------- */
+.btn-icon { padding: 0; width: var(--height-md); }
+.btn-icon.btn-sm { width: var(--height-sm); }
+.btn-icon.btn-lg { width: var(--height-lg); }
+.btn-icon.btn-xl { width: var(--height-xl); }
+
+/* ---------- Full-width (모바일 하단 CTA 등) ---------- */
+.btn-block { width: 100%; }
+
+/* ---------- Focus (reset.css의 전역 :focus-visible과 함께 적용) ---------- */
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary-border);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile+Tablet(0~1023px): sm/md 터치 플로어(ADR-0135 원칙10, ADR-0136으로 Tablet 확장) ---------- */
+@media (max-width: 1023px) {
+  .btn-sm, .btn-md {
+    min-height: var(--touch-target-mobile);
+  }
+  .btn-icon.btn-sm, .btn-icon.btn-md {
+    min-width: var(--touch-target-mobile);
+  }
+}

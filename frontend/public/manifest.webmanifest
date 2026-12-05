@@ -1,0 +1,14 @@
+{
+  "name": "무안지역 영농경영플랫폼",
+  "short_name": "영농경영",
+  "description": "Crop Data Twin Platform",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7F5",
+  "theme_color": "#1E5631",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

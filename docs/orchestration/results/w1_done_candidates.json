@@ -1,0 +1,53 @@
+{
+ "frs": [
+  "FR-MASTER-01",
+  "FR-MASTER-02",
+  "FR-MASTER-03",
+  "FR-MASTER-04",
+  "FR-MASTER-05",
+  "FR-MASTER-06",
+  "FR-MASTER-07",
+  "FR-MASTER-08",
+  "FR-MASTER-09",
+  "FR-MASTER-10",
+  "FR-FIELD-01",
+  "FR-FIELD-02",
+  "FR-FIELD-03",
+  "FR-FIELD-04",
+  "FR-FIELD-05",
+  "FR-AUTH-01",
+  "FR-AUTH-06",
+  "FR-AUTH-07",
+  "FR-AUTH-08",
+  "FR-AUTH-09",
+  "FR-AUTH-10",
+  "FR-AUTH-11",
+  "FR-AUTH-13",
+  "FR-AUTH-14",
+  "FR-AUTH-15",
+  "FR-AUTH-16",
+  "FR-AUTH-17",
+  "FR-AUTH-18",
+  "FR-AUTH-23",
+  "FR-AUTH-24",
+  "FR-AUTH-26",
+  "FR-AUTH-29",
+  "FR-CONSENT-01",
+  "FR-CONSENT-02",
+  "FR-CONSENT-03",
+  "FR-CONSENT-04"
+ ],
+ "excluded": {
+  "FR-AUTH-02": "TC-FR-AUTH-02-02(E2E) 재지정(SCR-AUTHROLE-01+SCR-ACCOUNT-01)의 SCR-AUTHROLE-01 부분을 이름으로 검증하는 테스트가 없다 — frontend 가 authrole 스펙에 TC-FR-AUTH-02-02 단언을 추가한 뒤 재실행",
+  "FR-AUTH-27": "TC-FR-AUTH-27-07(E2E) 기본 구성 전체 실행에서 30초 타임아웃 실패(QA-D-033, 단독 실행은 통과) — 테스트 하네스 수정 후 전체 재실행 필요",
+  "FR-AUTH-28": "FR 본문의 대표자(FARM_OWNER) 구성원 임시 비밀번호 발급 화면이 없다(QA-D-031) — TC-FR-AUTH-28-04(E2E)는 SYS_ADMIN 경로만 통과"
+ },
+ "reopened": {
+  "FR-MENU-01": "TC-FR-MENU-01-15(E2E) 첫 변형 실패(QA-D-034) — Done→Blocked, 케이스 정정 완료·테스트 수정 대기"
+ },
+ "junit": [
+  "reports/w119/junit-be-first.xml",
+  "reports/junit-fe-e2e.xml",
+  "reports/junit-fe-unit.xml"
+ ]
+}

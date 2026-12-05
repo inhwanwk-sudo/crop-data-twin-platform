@@ -1,0 +1,36 @@
+{
+ "note": "WO-429 qa 2026-12-04: every layer (BE, FE, DB) Done + every defined case passing in the latest independent JUnit (backend reports/junit-be-final-WO-429.xml 7150/7150, frontend reports/junit-fe-e2e-WO-429-{A..D}.xml + junit-fe-unit-WO-429.xml + junit-fe-real-WO-429-*.xml); only the commit Evidence is missing (main session writes it after the commit and flips Overall to Done). FR-DISASTER-02 and FR-STORE-03 are held back by QA-D-088 (cases TC-FR-DISASTER-02-08 / TC-FR-STORE-03-08 added by qa, no test yet).",
+ "done_candidates": [
+  "FR-GROW-01",
+  "FR-GROW-02",
+  "FR-GROW-03",
+  "FR-GROW-04",
+  "FR-PEST-01",
+  "FR-PEST-02",
+  "FR-PEST-03",
+  "FR-PEST-04",
+  "FR-DISASTER-01",
+  "FR-DISASTER-04",
+  "FR-DISASTER-05",
+  "FR-QUAL-01",
+  "FR-QUAL-02",
+  "FR-QUAL-03",
+  "FR-QUAL-04",
+  "FR-QUAL-05",
+  "FR-QUAL-06",
+  "FR-STORE-01",
+  "FR-STORE-02",
+  "FR-STORE-04",
+  "FR-SALE-03",
+  "FR-SALE-08",
+  "FR-DATASRC-01",
+  "FR-DATASRC-02",
+  "FR-RISK-01",
+  "FR-RISK-02",
+  "FR-RISK-04"
+ ],
+ "held": {
+  "FR-DISASTER-02": "cases 7/8 pass; not pass: TC-FR-DISASTER-02-08-E2E=missing",
+  "FR-STORE-03": "cases 7/8 pass; not pass: TC-FR-STORE-03-08-E2E=missing"
+ }
+}

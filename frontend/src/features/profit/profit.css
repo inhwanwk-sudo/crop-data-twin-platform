@@ -1,0 +1,147 @@
+/* SCR-PROFIT-01 (PC, read-and-analyse pattern: summary cards + detail sections). Tokens only. Secondary text uses neutral-700 (text-muted is below AA).
+   Status is always text + colour, never colour alone. Tablet: one column; there is no mobile screen. */
+.pf-page {
+  display: grid;
+  gap: var(--space-4);
+}
+.pf-lead,
+.pf-hint,
+.pf-sub {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+  margin: 0;
+}
+.pf-context {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+.pf-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.pf-filter .form-field {
+  min-width: 200px;
+}
+.pf-page select.form-control {
+  width: 100%;
+}
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.pf-empty {
+  padding: var(--space-5);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.pf-sec {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.pf-sec h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+.pf-ext {
+  border-style: dashed;
+}
+.pf-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-card {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.pf-label {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.pf-value {
+  font-size: 22px;
+  color: var(--color-text-strong);
+  overflow-wrap: anywhere;
+}
+.pf-neg {
+  color: var(--color-danger);
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.pf-rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+.pf-rows .pf-label {
+  min-width: 120px;
+}
+.pf-reason {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-bg);
+  color: var(--color-text-strong);
+}
+.pf-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-100);
+  color: var(--color-text-strong);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pf-badge--partially_confirmed,
+.pf-badge--provisional {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.pf-badge--confirmed {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+@media (max-width: 1023px) {
+  .pf-cards,
+  .pf-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pf-note {
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #4b5563);
+}

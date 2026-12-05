@@ -1,0 +1,156 @@
+/*
+ * 영농경영플랫폼 Form Component System v1.1 — 레이아웃/보조/상태 (ADR-0125, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css, components/card.css, input.css, select.css 다음에 로드한다.
+ *
+ * Form 자체의 그리드·섹션 제목·Action 영역·PhotoUpload/FileUpload 틀을 다룬다.
+ * 개별 필드 Box는 input.css/select.css가 담당한다.
+ *
+ * ADR-0134 중복 제거:
+ * 1) Error/Locked/Disabled 색 override를 input.css(.form-control)·select.css(.form-select/
+ *    .form-date)에 각각 반복해 두던 것을 여기 한 그룹 셀렉터로 합쳤다 — 선언은 1벌, !important
+ *    총 개수는 그대로 유지하되(동작 변경 없음) 소스상 중복은 사라졌다.
+ * 2) `.form-grid`가 이 파일과 responsive.css(ADR-0132) 두 곳에 서로 다른 Breakpoint 방향으로
+ *    정의돼 있던 충돌을 여기 하나로 정리했다 — ADR-0132의 최신 방향(Desktop/Wide 2열,
+ *    Tablet/Mobile 1열)을 그대로 따른다. responsive.css의 중복 정의는 삭제했다.
+ */
+
+/* ---------- Form 섹션(표면 3속성은 components/card.css가 그룹 선언) ---------- */
+.form-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 20px;
+}
+.form-section-title {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-caption-size);
+  color: var(--color-text-muted);
+  letter-spacing: var(--font-caption-tracking);
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- 필드 그리드 — Desktop/Wide(1024px+) 2열, Tablet/Mobile 1열(ADR-0132 방향) ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 20px;
+}
+@media (min-width: 1024px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.form-grid--1col {
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+}
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Form Action 영역(저장/취소 등 — 버튼 자체는 CMP-BTN-001, ADR-0123) ---------- */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ---------- PhotoUpload(CMP-FIL-001/002) ---------- */
+.form-photo-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.form-photo-slot {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-surface-sunken);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+.form-photo-count {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-helper-size);
+  color: var(--color-text-muted);
+}
+
+/* ---------- FileUpload(CMP-FIL-003) ---------- */
+.form-file-attach {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--height-md);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  font-size: var(--font-label-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ================= 필드 상태 override — 공유 (ADR-0125 §0.5 ERROR>LOCKED>DISABLED 우선순위) =================
+   input.css의 .form-control, select.css의 .form-select/.form-date가 전부 같은 색을 쓴다.
+   SegmentedControl/RadioGroup/Checkbox/Switch의 DISABLED도 같은 Warning 톤을 공유한다. */
+
+/* ERROR */
+.form-control.is-error,
+.form-select.is-error,
+.form-date.is-error {
+  border-color: var(--color-danger-border) !important;
+  background: var(--color-danger-bg) !important;
+}
+
+/* LOCKED — 마감 등 업무 상태(DISABLED의 주황과 구분되는 중립 회색) */
+.form-control.is-locked,
+.form-select.is-locked,
+.form-date.is-locked {
+  border-color: var(--color-neutral-400) !important;
+  background: var(--color-neutral-100) !important;
+}
+
+/* DISABLED — 권한 없음(주황, 기존 비노출/비활성 배너와 같은 톤) */
+.form-control:disabled,
+.form-control.is-disabled,
+.form-select.is-disabled,
+.form-date.is-disabled {
+  background: var(--color-warning-bg) !important;
+  border-color: var(--color-warning-border) !important;
+}
+.form-segmented__option.is-disabled,
+.form-radio-option.is-disabled,
+.form-checkbox.is-disabled,
+.form-switch.is-disabled {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  color: var(--color-disabled-text);
+  opacity: .8;
+}
+
+/* ---------- Mobile+Tablet(0~1023px): 터치 타깃만(ADR-0136으로 Tablet 확장) ----------
+   .form-grid는 1024px 미만에서 이미 기본값이 1열이라 여기서 다시 선언하지 않는다. */
+@media (max-width: 1023px) {
+  .form-photo-slot {
+    width: 60px;
+    height: 60px;
+  }
+  .form-file-attach {
+    height: var(--touch-target-mobile);
+  }
+}
+
+/* ---------- 모바일(0~767px) 전용: 레이아웃/미학(터치타깃 아님, Tablet엔 안 씀) ---------- */
+@media (max-width: 767px) {
+  .form-section {
+    padding: 14px 16px;
+  }
+  .form-file-attach {
+    width: 100%;
+    justify-content: center;
+  }
+}

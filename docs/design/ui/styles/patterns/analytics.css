@@ -1,0 +1,110 @@
+/*
+ * 영농경영플랫폼 Analytics Chart Pattern v1.1 (ADR-0129, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css, components/card.css, patterns/dashboard.css 다음에 로드한다.
+ *
+ * CMP-CPX-006 Chart의 composition(구성비 스택 바)·comparison(항목별 비교 막대)
+ * 2변형을 구현한다. 둘 다 CSS만으로 그리는 정적 막대다(실시간 계산 없음, 와이어프레임
+ * 단계의 한계 — Button System Loading과 같은 종류, ADR-0129 결정5).
+ *
+ * 원칙10: 색상은 신규 토큰을 만들지 않고 기존 Design Token(ADR-0118) 6종을 순서대로
+ * 순환한다 — 카테고리가 7개를 넘는 비교는 이 시스템의 범위 밖이다.
+ *
+ * ADR-0134: `.chart-card`의 표면은 components/card.css가 그룹 선언한다(중복 제거). Breakpoint 767px.
+ */
+
+.chart-color-1 { background: var(--color-primary); }
+.chart-color-2 { background: var(--color-info); }
+.chart-color-3 { background: var(--color-warning); }
+.chart-color-4 { background: var(--color-success); }
+.chart-color-5 { background: var(--color-danger); }
+.chart-color-6 { background: var(--color-neutral-600); }
+
+/* ================= Chart 카드(Border 1겹만, 원칙8) ================= */
+.chart-card {
+  padding: var(--space-4);
+  min-height: 160px;
+}
+.chart-title {
+  font-family: var(--font-family-base);
+  font-size: var(--font-section-title-size);
+  font-weight: 700;
+  color: var(--color-text-strong);
+  margin-bottom: var(--space-3);
+}
+
+/* ================= composition — 구성비 스택 바(원칙5: 비용/손익 구성비) ================= */
+.chart-stack {
+  display: flex;
+  width: 100%;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.chart-stack__seg {
+  height: 100%;
+}
+
+/* ================= comparison — 항목별 비교 막대(원칙6: 작형/필지/채널 비교) ================= */
+.chart-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.chart-compare__row {
+  display: grid;
+  grid-template-columns: 96px 1fr 88px;
+  align-items: center;
+  gap: var(--space-2);
+}
+.chart-compare__label {
+  font-family: var(--font-family-base);
+  font-size: var(--font-table-size);
+  color: var(--color-text-default);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chart-compare__track {
+  height: 16px;
+  background: var(--color-surface-sunken);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.chart-compare__fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+}
+.chart-compare__value {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-table-size);
+  color: var(--color-text-default);
+  text-align: right;
+}
+
+/* ================= 범례(모바일은 하단, Chart와 동일한 색 토큰) ================= */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.chart-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-family-base);
+  font-size: var(--font-helper-size);
+  color: var(--color-text-muted);
+}
+.chart-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 767px) {
+  .chart-compare__row {
+    grid-template-columns: 72px 1fr 72px;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "extends": "../../frontend/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": ["../../frontend/node_modules/@types"],
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@/*": [
+        "../../frontend/src/*"
+      ],
+      "vue": [
+        "../../frontend/node_modules/vue"
+      ],
+      "pinia": [
+        "../../frontend/node_modules/pinia"
+      ],
+      "vue-router": [
+        "../../frontend/node_modules/vue-router"
+      ],
+      "@vue/server-renderer": [
+        "../../frontend/node_modules/@vue/server-renderer"
+      ],
+      "@playwright/test": [
+        "../../frontend/node_modules/@playwright/test"
+      ],
+      "@axe-core/playwright": [
+        "../../frontend/node_modules/@axe-core/playwright"
+      ],
+      "vitest": [
+        "../../frontend/node_modules/vitest"
+      ]
+    }
+  },
+  "include": [
+    "./**/*.ts",
+    "../../frontend/src/env.d.ts",
+    "../../frontend/src/**/*.ts",
+    "../../frontend/node_modules/vitest/globals.d.ts"
+  ],
+  "exclude": []
+}

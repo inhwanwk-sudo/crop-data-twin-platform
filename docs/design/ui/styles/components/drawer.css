@@ -1,0 +1,11 @@
+/*
+ * 영농경영플랫폼 Drawer — 예약 파일 (ADR-0134)
+ *
+ * layout.css가 Tablet(768~1023px)의 Sidebar 오버레이 동작을 `.app-sidebar.is-expanded`로
+ * 이미 정의했다(ADR-0132) — 이것은 Sidebar 자체의 반응형 상태이지 범용 Drawer 컴포넌트가
+ * 아니다. 사이드바 외의 범용 Drawer(필터 패널 등)를 쓰는 화면은 60개 전수 조사(ADR-0133)
+ * 결과 아직 없다. 근거 없는 규칙을 지금 지어내지 않는다(CLAUDE.md 원칙).
+ *
+ * 실제로 범용 Drawer가 필요한 화면이 나오면: 그 화면을 먼저 ADR로 결정하고, 그 ADR이
+ * 이 파일을 채운다.
+ */

@@ -1,0 +1,206 @@
+/* SCR-QUAL-01 (품질검사) and SCR-QUAL-02 (등급 변경 승인), PC. Tokens only. Status is text, never colour alone. Narrow screens: one column, tables scroll by themselves. */
+.q-page,
+.q-section {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.q-page {
+  gap: var(--space-4);
+}
+.q-lead,
+.q-hint,
+.q-reason {
+  margin: 0;
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.q-notice {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+}
+.q-status {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-success-border);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-strong);
+}
+.q-empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.q-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.q-filter select.form-control {
+  min-width: 240px;
+  max-width: 100%;
+}
+.q-section {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.q-section h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+.q-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+.q-kpi div {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+.q-kpi dt {
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.q-kpi dd {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 22px;
+  font-weight: 700;
+}
+.q-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.q-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+.q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.q-actions--end {
+  justify-content: flex-end;
+}
+.q-split {
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(300px, 38fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .q-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.q-scroll {
+  overflow-x: auto;
+}
+.q-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-table-size);
+}
+.q-table th,
+.q-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  white-space: nowrap;
+}
+.q-table th {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+.q-table .num {
+  text-align: right;
+}
+.q-table tr.is-selected td {
+  background: var(--color-primary-subtle);
+}
+.q-table tr.is-cancelled td {
+  background: var(--color-surface-sunken);
+  color: var(--color-neutral-700);
+  text-decoration: line-through;
+}
+.q-table tr.is-cancelled td:last-child {
+  text-decoration: none;
+  font-weight: 700;
+}
+.q-rowbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.q-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+}
+.q-dl dt {
+  color: var(--color-neutral-700);
+}
+.q-dl dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.q-form {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.q-radios {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.q-radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+}
+.q-history {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-4);
+}
+.q-history li {
+  overflow-wrap: anywhere;
+}

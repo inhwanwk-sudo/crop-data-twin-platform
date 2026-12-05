@@ -1,0 +1,183 @@
+/*
+ * 영농경영플랫폼 Design Token v1.1 (ADR-0118 + ADR-0119)
+ *
+ * ADR-0118에서 확정한 색상/Spacing/Radius/Shadow/Component Height/Touch Target/Z-index는 그대로.
+ * Typography 값만 ADR-0119로 개정(24/17/14/13/12/11px 체계, 9~10.5px대 폐지).
+ *
+ * 실제 repo에 src/ 트리가 아직 없어(ADR-0009, 구현 단계 전) 이 파일은
+ * docs/design/ui/styles/ 에 둔다. 구현 단계 진입 시 src/styles/로 그대로 옮긴다.
+ */
+
+:root {
+
+  /* ---------- 1. Brand Color (Primary) ---------- */
+  --color-primary: #1E5631;
+  --color-primary-hover: #163F24;
+  --color-primary-active: #0F2E19;
+  --color-primary-subtle: #E8F2EC;
+  --color-primary-border: #3F7A54;
+  --color-primary-contrast: #FFFFFF;
+
+  /* ---------- 2. Neutral Color (Gray/Slate) ---------- */
+  --color-neutral-50:  #F9FAFB;
+  --color-neutral-100: #F3F4F6;
+  --color-neutral-200: #E5E7EB;
+  --color-neutral-300: #E2E5EA;
+  --color-neutral-400: #CBD2DA;
+  --color-neutral-500: #9CA3AF;
+  --color-neutral-600: #6B7280;
+  --color-neutral-700: #4B5563;
+  --color-neutral-800: #374151;
+  --color-neutral-900: #1B2430;
+
+  /* ---------- 3. Background ---------- */
+  --color-bg-app: #F5F7F5;
+  --color-bg-app-alt: #F3F4F6;
+
+  /* ---------- 4. Surface ---------- */
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #F9FAFB;
+  --color-surface-raised: #FFFFFF;
+
+  /* ---------- 5~7. Text ---------- */
+  --color-text-strong: #1B2430;
+  --color-text-default: #374151;
+  --color-text-muted: #6B7280;
+
+  /* ---------- 8. Border ---------- */
+  /* ADR-0135: 흰 배경 대비 각각 1.26:1 / 1.53:1(WCAG 1.4.11 비텍스트 3:1 미달)이던 값을
+     같은 색조(블루그레이)를 유지한 채 최소한으로 어둡게 보정했다(3.08:1 / 3.38:1,
+     순서는 strong > default 유지) — 과도하게 어둡히지 않았다. `--color-border-subtle`은
+     장식용 구분선(예: MoreActionMenu 항목 사이)에만 쓰여 UI 경계 식별 대상이 아니라 그대로 둔다. */
+  --color-border-default: #8794A8;
+  --color-border-strong: #7C8DA2;
+  --color-border-subtle: #F3F4F6;
+
+  /* ---------- 9. Success ---------- */
+  --color-success: #0F766E;
+  --color-success-bg: #E6F7F5;
+  --color-success-border: #99D8CE;
+
+  /* ---------- 10. Info ---------- */
+  --color-info: #2F5FE3;
+  --color-info-bg: #EFF6FF;
+  --color-info-border: #BFDBFE;
+
+  /* ---------- 11. Warning ---------- */
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3E2;
+  --color-warning-border: #FBD9A5;
+
+  /* ---------- 12. Danger ---------- */
+  --color-danger: #B91C1C;
+  --color-danger-hover: #991616; /* ADR-0134 — button.css가 리터럴로 쓰던 값을 토큰으로 승격 */
+  --color-danger-active: #7A1010; /* ADR-0134 — Primary의 hover/active 2단과 대응시켜 신설 */
+  --color-danger-bg: #FEE2E2;
+  --color-danger-border: #FCA5A5;
+  --color-danger-contrast: #FFFFFF;
+
+  /* ---------- 13. Disabled ---------- */
+  --color-disabled-bg: #F3F4F6;
+  --color-disabled-text: #9CA3AF;
+  --color-disabled-border: #E5E7EB;
+
+  /* ---------- Placeholder (신규, 구현 2단계) ---------- */
+  /* ADR-0135: surface-sunken 배경 대비 2.43:1(Text Contrast 4.5:1 미달)이던 값을
+     4.12:1로 보정 — text-muted(4.63:1)보다는 여전히 옅게 남겨 "입력된 값"처럼
+     보이지 않게 했다. */
+  --color-placeholder-text: #717B8B;
+
+  /* ---------- Spacing (4/8/12/16/20/24/32/40) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadow ---------- */
+  --shadow-sm: 0 1px 2px rgba(27, 36, 48, 0.06), 0 1px 1px rgba(27, 36, 48, 0.04);
+  --shadow-md: 0 4px 10px rgba(27, 36, 48, 0.10), 0 2px 4px rgba(27, 36, 48, 0.06);
+
+  /* ================================================================
+   * Typography (ADR-0119 개정) — 9개 역할 + Error/Link 추가
+   * size / weight / line-height / letter-spacing
+   * ================================================================ */
+  --font-family-base: 'Noto Sans KR', system-ui, sans-serif;
+  --font-family-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --font-page-title-size: 24px;
+  --font-page-title-weight: 700;
+  --font-page-title-line: 1.3;
+  --font-page-title-tracking: -0.01em;
+
+  --font-section-title-size: 17px;
+  --font-section-title-weight: 700;
+  --font-section-title-line: 1.4;
+  --font-section-title-tracking: -0.005em;
+
+  --font-body-size: 14px;
+  --font-body-weight: 400;
+  --font-body-line: 1.6;
+  --font-body-tracking: 0;
+
+  --font-table-size: 13px;
+  --font-table-weight: 400;
+  --font-table-line: 1.45;
+  --font-table-tracking: 0;
+
+  --font-label-size: 12px;
+  --font-label-weight: 600;
+  --font-label-line: 1.3;
+  --font-label-tracking: 0;
+
+  --font-helper-size: 11px;
+  --font-helper-weight: 400;
+  --font-helper-line: 1.35;
+  --font-helper-tracking: 0;
+
+  --font-error-size: 11px;
+  --font-error-weight: 500;
+  --font-error-line: 1.35;
+
+  --font-kpi-size: 26px;
+  --font-kpi-weight: 700;
+  --font-kpi-line: 1.2;
+  --font-kpi-tracking: -0.01em;
+
+  --font-link-size: 14px;
+  --font-link-weight: 500;
+  --font-link-line: 1.5;
+
+  --font-caption-size: 11px;
+  --font-caption-weight: 500;
+  --font-caption-line: 1.3;
+  --font-caption-tracking: 0.02em;
+
+  /* ---------- Component Height ---------- */
+  --height-sm: 28px;
+  --height-md: 36px;
+  --height-lg: 44px;
+  --height-xl: 48px; /* 모바일 하단 Primary Action 전용(ADR-0131, 원칙4 "48~52px") */
+
+  /* ---------- Touch Target ---------- */
+  --touch-target-pc: 32px;
+  --touch-target-mobile: 44px;
+
+  /* ---------- Z-index ---------- */
+  --z-header: 100;
+  --z-nav: 110;
+  --z-dropdown: 300;
+  --z-drawer: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+}

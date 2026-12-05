@@ -1,0 +1,390 @@
+/* SCR-WORK-01 (list + detail panel pattern, ADR-0115), SCR-WORK-02 (history timeline), PhotoReviewModal (CMP-CPX-009). Tokens only
+   (docs/design/ui/design-tokens.css). text-muted is below AA on the app background, so secondary text uses neutral-700.
+   Status is always text + colour, never colour alone. */
+.wl-page {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.wl-lead,
+.wl-hint,
+.wl-context {
+  margin: 0;
+  color: var(--color-neutral-700);
+  font-size: 13px;
+}
+.wl-hint--strong {
+  color: var(--color-text-strong);
+  font-weight: 600;
+}
+.wl-status {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-success-border);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-md);
+  color: var(--color-text-strong);
+}
+.wl-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.wl-filter .form-field {
+  min-width: 170px;
+}
+.wl-filter select.form-control,
+.wl-inline select.form-control {
+  width: 100%;
+}
+.wl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.wl-actions--end {
+  justify-content: flex-end;
+}
+
+/* list + detail panel */
+.wl-split {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(360px, 42fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.wl-split:has(> .wl-main:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wl-main {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.wl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.wl-empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+.wl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-table-size);
+}
+.wl-table th,
+.wl-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.wl-table th {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+.wl-table .num {
+  text-align: right;
+}
+.wl-table tr.is-selected td {
+  background: var(--color-primary-subtle);
+}
+.wl-table tr.is-conflict td {
+  background: var(--color-warning-bg);
+}
+.wl-table tr.is-conflict td:first-child {
+  box-shadow: inset 4px 0 0 var(--color-warning);
+}
+.wl-table tr.is-cancelled td {
+  color: var(--color-neutral-700);
+}
+.wl-table--compact {
+  font-size: 12px;
+}
+.wl-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-info);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.wl-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-100);
+  color: var(--color-text-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+.wl-badge--warn {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.wl-badge--pc {
+  background: var(--color-primary-subtle);
+}
+.wl-badge--cancelled {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.wl-panel {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.wl-panel h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+.wl-panel h2:focus,
+.wl-page h1:focus {
+  outline: none;
+}
+.wl-panel h3,
+.wl-panel h4,
+.wl-history h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.wl-panel h4 {
+  font-size: 14px;
+}
+.wl-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.wl-dl dt {
+  color: var(--color-neutral-700);
+}
+.wl-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.wl-inline,
+.wl-conflict,
+.wl-preview,
+.wl-upload {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.wl-preview {
+  background: var(--color-surface);
+}
+.wl-inline textarea.form-control,
+.wl-conflict textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  resize: vertical;
+}
+.wl-usages,
+.wl-usage {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.wl-usages > h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.wl-usage {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* SCR-WORK-02 */
+.wl-history {
+  display: grid;
+  gap: var(--space-3);
+}
+.wl-timeline {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wl-timeline > li {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.wl-timeline__toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-text-strong);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wl-timeline__toggle strong {
+  min-width: 6em;
+}
+.wl-timeline__body {
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+/* PhotoReviewModal */
+.wl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: rgba(27, 36, 48, 0.5);
+}
+.wl-modal {
+  display: grid;
+  gap: var(--space-3);
+  width: 560px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+.wl-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.wl-modal__head h2 {
+  margin: 0;
+  font-size: var(--font-section-title-size);
+}
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wl-thumb {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  min-width: 0;
+}
+.wl-thumb img,
+.wl-thumb__ph {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.wl-thumb__ph {
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  color: var(--color-neutral-700);
+  font-size: 12px;
+  text-align: center;
+}
+.wl-thumb__meta,
+.wl-thumb__desc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  color: var(--color-neutral-700);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.wl-thumb__desc {
+  color: var(--color-text-strong);
+}
+
+@media (max-width: 1023px) {
+  .wl-split,
+  .wl-split:has(> .wl-main:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Narrow screens: rows become cards (no horizontal scrolling table); touch targets are 44px. */
+@media (max-width: 767px) {
+  .wl-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .wl-table,
+  .wl-table tbody,
+  .wl-table tr,
+  .wl-table td,
+  .wl-table th[scope='row'] {
+    display: block;
+  }
+  .wl-table tr {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+  .wl-table td,
+  .wl-table th[scope='row'] {
+    border: 0;
+    padding: var(--space-1) var(--space-2);
+    text-align: left;
+    background: none;
+  }
+  .wl-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--color-neutral-700);
+  }
+  .wl-link,
+  .wl-actions .btn,
+  .wl-modal .btn {
+    min-height: 44px;
+  }
+  .wl-dl {
+    grid-template-columns: 1fr;
+  }
+  .wl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

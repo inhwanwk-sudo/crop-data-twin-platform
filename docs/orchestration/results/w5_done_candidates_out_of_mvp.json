@@ -1,0 +1,93 @@
+[
+ {
+  "fr": "FR-MATERIAL-06",
+  "overall": "Not Started",
+  "be": "N/A",
+  "fe": "Not Started",
+  "db": "N/A",
+  "test": "N/A",
+  "trace_backend_app": [],
+  "trace_frontend_src": [],
+  "trace_in_tests": [],
+  "cases_defined": 0,
+  "clean": true
+ },
+ {
+  "fr": "FR-EQUIP-04",
+  "overall": "Not Started",
+  "be": "N/A",
+  "fe": "Not Started",
+  "db": "N/A",
+  "test": "N/A",
+  "trace_backend_app": [],
+  "trace_frontend_src": [],
+  "trace_in_tests": [],
+  "cases_defined": 0,
+  "clean": true
+ },
+ {
+  "fr": "FR-DISASTER-03",
+  "overall": "Not Started",
+  "be": "N/A",
+  "fe": "Not Started",
+  "db": "N/A",
+  "test": "N/A",
+  "trace_backend_app": [],
+  "trace_frontend_src": [],
+  "trace_in_tests": [],
+  "cases_defined": 0,
+  "clean": true
+ },
+ {
+  "fr": "FR-DATASRC-03",
+  "overall": "N/A",
+  "be": "N/A",
+  "fe": "N/A",
+  "db": "N/A",
+  "test": "N/A",
+  "trace_backend_app": [],
+  "trace_frontend_src": [],
+  "trace_in_tests": [],
+  "cases_defined": 0,
+  "clean": true
+ },
+ {
+  "fr": "FR-CONSENT-05",
+  "overall": "N/A",
+  "be": "N/A",
+  "fe": "N/A",
+  "db": "N/A",
+  "test": "N/A",
+  "trace_backend_app": [],
+  "trace_frontend_src": [],
+  "trace_in_tests": [],
+  "cases_defined": 0,
+  "clean": true
+ },
+ {
+  "fr": "FR-CONSENT-06",
+  "overall": "N/A",
+  "be": "N/A",
+  "fe": "N/A",
+  "db": "N/A",
+  "test": "N/A",
+  "trace_backend_app": [],
+  "trace_frontend_src": [],
+  "trace_in_tests": [],
+  "cases_defined": 0,
+  "clean": true
+ },
+ {
+  "fr": "FR-RISK-03",
+  "overall": "Not Started",
+  "be": "N/A",
+  "fe": "Not Started",
+  "db": "N/A",
+  "test": "N/A",
+  "trace_backend_app": [],
+  "trace_frontend_src": [],
+  "trace_in_tests": [],
+  "cases_defined": 0,
+  "clean": true
+ }
+]

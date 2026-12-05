@@ -1,0 +1,80 @@
+/*
+ * 영농경영플랫폼 Mobile Field Entry Pattern v1.1 (ADR-0131, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css, responsive.css, components/{button,badge}.css 다음에 로드한다.
+ *
+ * Mobile Design Token은 PC와 **같은** tokens.css를 그대로 쓴다(사용자 지시) — 이 파일은
+ * 새 색상·타이포 토큰을 만들지 않는다. Spacing·Touch Size만 모바일 값을 쓴다.
+ *
+ * 대상: PhotoCTA(원칙8) · Offline/Sync 4-상태 배너(원칙13·14) · Segmented(모바일 2~5개 우선)
+ *
+ * ADR-0134: `.btn-xl`은 Button Size 축 전체가 components/button.css 한 곳에 있어야 하므로
+ * 거기로 옮겼다(중복 제거) — 이 파일에서는 삭제. `.state-banner`의 Intent별 색(offline=
+ * Warning 등)은 components/badge.css가 `.status-badge`/`.dash-exception`과 그룹 선언한다 —
+ * 여기서는 구조(flex·padding·아이콘 크기)와 투명 테두리 기본값만 남긴다.
+ */
+
+/* ================= PhotoCTA(CMP-FIL-001/002) — 원칙8: 사진촬영 버튼 크게 ================= */
+.photo-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 72px;
+  background: var(--color-primary-subtle);
+  border: 2px dashed var(--color-primary-border);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  font-weight: 600;
+}
+.photo-cta.is-warn {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  color: var(--color-warning);
+}
+.photo-cta__icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* ================= Offline/Sync 4-상태 배너(원칙13·14) =================
+   색은 components/badge.css가 그룹 선언(.status-badge와 공유) — 여기선 구조만. */
+.state-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-family: var(--font-family-base);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+}
+
+/* ================= Segmented(§0.1 재확인) — 모바일 2~5개 선택지 우선(원칙9·10) ================= */
+.mobile-segmented {
+  display: flex;
+  gap: 8px;
+}
+.mobile-segmented__option {
+  flex: 1 1 0;
+  min-height: var(--touch-target-mobile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-base);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--color-surface);
+  color: var(--color-text-default);
+  border: 1px solid var(--color-border-default);
+}
+.mobile-segmented__option.is-active {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-color: var(--color-primary);
+}

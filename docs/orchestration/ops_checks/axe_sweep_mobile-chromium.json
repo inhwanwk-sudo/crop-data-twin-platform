@@ -1,0 +1,541 @@
+{
+ "project": "mobile-chromium",
+ "visited": [
+  {
+   "role": "FARM_OWNER",
+   "route": "/",
+   "title": "홈 대시보드"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/notifications",
+   "title": "알림함"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/fields",
+   "title": "필지 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/crop-cycles",
+   "title": "작형 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/work-plans",
+   "title": "작업계획"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/work-logs",
+   "title": "작업일지"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/growth",
+   "title": "생육조사 현황"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/pest",
+   "title": "병해충 발생 현황"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/disaster",
+   "title": "재해 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/materials",
+   "title": "자재 재고 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/labor",
+   "title": "인력 표준단가 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/equipment",
+   "title": "장비 사용이력·비용 현황"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/harvest",
+   "title": "수확 현황 조회"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/quality",
+   "title": "품질 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/storage",
+   "title": "저장 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/sales",
+   "title": "판매 목록·확정"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/settlements",
+   "title": "정산 확정"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/market-risk",
+   "title": "시장위험"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/cost",
+   "title": "비용 현황"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/profit",
+   "title": "작형별 손익 상세"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/master/codes",
+   "title": "기준정보 코드 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/account/farm-businesses",
+   "title": "영농경영계정 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/authority/roles",
+   "title": "역할/권한 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/close",
+   "title": "월마감·시즌마감"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/settings/menu",
+   "title": "메뉴 관리"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/home",
+   "title": "오늘 할 일"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/work/new",
+   "title": "작업일지 입력"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/work/mine",
+   "title": "내 작업일지 정정"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/work/conflicts",
+   "title": "동기화 상태·충돌 확인"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/pest/new",
+   "title": "병해충 발생 입력"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/growth/new",
+   "title": "생육조사 입력"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/disaster/new",
+   "title": "재해 기록 입력"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/harvest/new",
+   "title": "수확 기록 입력"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/storage/disposal/new",
+   "title": "폐기 등록"
+  },
+  {
+   "role": "FARM_OWNER",
+   "route": "/m/notifications/settings",
+   "title": "푸시 알림 설정"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/",
+   "title": "홈 대시보드"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/notifications",
+   "title": "알림함"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/fields",
+   "title": "필지 관리"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/crop-cycles",
+   "title": "작형 관리"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/work-plans",
+   "title": "작업계획"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/work-logs",
+   "title": "작업일지"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/growth",
+   "title": "생육조사 현황"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/pest",
+   "title": "병해충 발생 현황"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/disaster",
+   "title": "재해 관리"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/materials",
+   "title": "자재 재고 관리"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/labor",
+   "title": "인력 표준단가 관리"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/equipment",
+   "title": "장비 사용이력·비용 현황"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/harvest",
+   "title": "수확 현황 조회"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/quality",
+   "title": "품질 관리"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/storage",
+   "title": "저장 관리"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/sales",
+   "title": "판매 목록·확정"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/market-risk",
+   "title": "시장위험"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/cost",
+   "title": "비용 현황"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/profit",
+   "title": "작형별 손익 상세"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/master/codes",
+   "title": "기준정보 코드 관리"
+  },
+  {
+   "role": "FARM_MANAGER",
+   "route": "/close",
+   "title": "월마감·시즌마감"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/",
+   "title": "홈 대시보드"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/notifications",
+   "title": "알림함"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/fields",
+   "title": "필지 관리"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/crop-cycles",
+   "title": "작형 관리"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/disaster",
+   "title": "재해 관리"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/harvest",
+   "title": "수확 현황 조회"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/storage",
+   "title": "저장 관리"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/master/codes",
+   "title": "기준정보 코드 관리"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/home",
+   "title": "오늘 할 일"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/work/new",
+   "title": "작업일지 입력"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/work/mine",
+   "title": "내 작업일지 정정"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/work/conflicts",
+   "title": "동기화 상태·충돌 확인"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/pest/new",
+   "title": "병해충 발생 입력"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/growth/new",
+   "title": "생육조사 입력"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/disaster/new",
+   "title": "재해 기록 입력"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/harvest/new",
+   "title": "수확 기록 입력"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/storage/disposal/new",
+   "title": "폐기 등록"
+  },
+  {
+   "role": "FIELD_WORKER",
+   "route": "/m/notifications/settings",
+   "title": "푸시 알림 설정"
+  },
+  {
+   "role": "SALES_MANAGER",
+   "route": "/",
+   "title": "홈 대시보드"
+  },
+  {
+   "role": "SALES_MANAGER",
+   "route": "/notifications",
+   "title": "알림함"
+  },
+  {
+   "role": "SALES_MANAGER",
+   "route": "/crop-cycles",
+   "title": "작형 관리"
+  },
+  {
+   "role": "SALES_MANAGER",
+   "route": "/quality",
+   "title": "품질 관리"
+  },
+  {
+   "role": "SALES_MANAGER",
+   "route": "/sales",
+   "title": "판매 목록·확정"
+  },
+  {
+   "role": "SALES_MANAGER",
+   "route": "/market-risk",
+   "title": "시장위험"
+  },
+  {
+   "role": "SALES_MANAGER",
+   "route": "/profit",
+   "title": "작형별 손익 상세"
+  },
+  {
+   "role": "SALES_MANAGER",
+   "route": "/master/codes",
+   "title": "기준정보 코드 관리"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/",
+   "title": "홈 대시보드"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/notifications",
+   "title": "알림함"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/crop-cycles",
+   "title": "작형 관리"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/equipment",
+   "title": "장비 사용이력·비용 현황"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/sales",
+   "title": "판매 목록·확정"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/settlements",
+   "title": "정산 확정"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/cost",
+   "title": "비용 현황"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/profit",
+   "title": "작형별 손익 상세"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/master/codes",
+   "title": "기준정보 코드 관리"
+  },
+  {
+   "role": "ACCOUNT_MANAGER",
+   "route": "/account/farm-businesses",
+   "title": "영농경영계정 관리"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/",
+   "title": "홈 대시보드"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/notifications",
+   "title": "알림함"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/fields",
+   "title": "필지 관리"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/crop-cycles",
+   "title": "작형 관리"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/growth",
+   "title": "생육조사 현황"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/pest",
+   "title": "병해충 발생 현황"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/quality",
+   "title": "품질 관리"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/storage",
+   "title": "저장 관리"
+  },
+  {
+   "role": "CONSULTANT",
+   "route": "/master/codes",
+   "title": "기준정보 코드 관리"
+  },
+  {
+   "role": "SYS_ADMIN",
+   "route": "/",
+   "title": "로그인되었습니다"
+  },
+  {
+   "role": "SYS_ADMIN",
+   "route": "/notifications",
+   "title": "알림함"
+  },
+  {
+   "role": "SYS_ADMIN",
+   "route": "/master/codes",
+   "title": "기준정보 코드 관리"
+  },
+  {
+   "role": "SYS_ADMIN",
+   "route": "/authority/roles",
+   "title": "역할/권한 관리"
+  },
+  {
+   "role": "SYS_ADMIN",
+   "route": "/admin/otp-providers",
+   "title": "OTP 발송 사업자 관리"
+  },
+  {
+   "role": "SYS_ADMIN",
+   "route": "/settings/menu",
+   "title": "메뉴 관리"
+  }
+ ],
+ "violations": []
+}

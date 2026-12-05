@@ -1,0 +1,36 @@
+{
+ "frs": [
+  "FR-GROW-01",
+  "FR-GROW-02",
+  "FR-GROW-03",
+  "FR-GROW-04",
+  "FR-PEST-01",
+  "FR-PEST-02",
+  "FR-PEST-03",
+  "FR-PEST-04",
+  "FR-DISASTER-01",
+  "FR-DISASTER-04",
+  "FR-DISASTER-05",
+  "FR-QUAL-01",
+  "FR-QUAL-02",
+  "FR-QUAL-03",
+  "FR-QUAL-04",
+  "FR-QUAL-05",
+  "FR-QUAL-06",
+  "FR-STORE-01",
+  "FR-STORE-02",
+  "FR-STORE-04",
+  "FR-SALE-03",
+  "FR-SALE-08",
+  "FR-DATASRC-01",
+  "FR-DATASRC-02",
+  "FR-RISK-01",
+  "FR-RISK-02",
+  "FR-RISK-04"
+ ],
+ "junit": [
+  "reports/junit-be-final-WO-429.xml",
+  "reports/junit-fe-unit-WO-429.xml",
+  "reports/junit-fe-e2e-WO-429-A.xml"
+ ]
+}

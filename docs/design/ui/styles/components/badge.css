@@ -1,0 +1,84 @@
+/*
+ * 영농경영플랫폼 Badge / Intent Color Base v1.1 (ADR-0130, 리팩터링 ADR-0134)
+ * tokens.css, reset.css, typography.css 다음에 로드한다.
+ *
+ * CMP-DIS-001 StatusBadge(6-Bucket). 색만으로 구분하지 않고 텍스트+아이콘을 항상
+ * 함께 쓴다. 신규 색 토큰은 만들지 않는다 — tokens.css(ADR-0118)의 기존 값만 재배치한다.
+ *
+ * ADR-0134에서 Intent별 배경/테두리/글자색 3종 선언을 여기 한 곳으로 모았다 — 기존에는
+ * 같은 3줄이 status.css(배지)·dashboard.css(.dash-exception)·mobile-entry.css
+ * (.state-banner) 세 파일에 각각 따로 있었다(중복). 아래 그룹 셀렉터가 세 화면 요소의
+ * 서로 다른 클래스 이름을 전부 포함해 한 번만 선언한다 — 마크업은 바꾸지 않았다.
+ */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-size: var(--font-body-size);
+  font-weight: 600;
+  line-height: 1.3;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.status-badge__icon {
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ================= Intent 그룹 선언 — status-badge/dash-exception/state-banner 공유 =================
+   Neutral/Slate는 StatusBadge 전용(예정·마감)이라 그룹에 넣지 않고 아래 개별 규칙에 남긴다. */
+
+/* Info — 진행중(배지) / 동기화 대기(모바일 배너) */
+.status-badge.is-info,
+.state-banner.is-sync-pending {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+  border-color: var(--color-info-border);
+}
+
+/* Success — 완료/확정/승인(배지) / 동기화 완료(모바일 배너) */
+.status-badge.is-success,
+.state-banner.is-sync-done {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: var(--color-success-border);
+}
+
+/* Warning — 대기/지연(배지) / 예외 경고(대시보드 배너) / 오프라인(모바일 배너) */
+.status-badge.is-warning,
+.dash-exception.is-warning,
+.state-banner.is-offline {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: var(--color-warning-border);
+}
+
+/* Danger — 반려/거절/실패/취소(배지) / 치명적 예외(대시보드 배너) / 동기화 실패(모바일 배너) */
+.status-badge.is-danger,
+.dash-exception.is-danger,
+.state-banner.is-sync-failed {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: var(--color-danger-border);
+}
+
+/* ================= StatusBadge 전용(그룹에 없는 2종) ================= */
+
+/* Neutral — 예정·계획: 채움 없이 윤곽만(Slate와 구분되는 가벼운 톤) */
+.status-badge.is-neutral {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border-color: var(--color-border-default);
+}
+
+/* Slate — 마감: Neutral보다 무거운 채움 배경으로 "다시 못 바꾼다"는 느낌을 준다 */
+.status-badge.is-slate {
+  background: var(--color-neutral-100);
+  color: var(--color-text-strong);
+  border-color: var(--color-border-strong);
+}
